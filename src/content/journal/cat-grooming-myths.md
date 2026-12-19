@@ -14,5 +14,5 @@ Sometimes — but not always. A skilled groomer can often comb out moderate matt
 shaving. We only shave when the welfare math is clear, and we'll tell you honestly.
 
 **Myth 3: Cats can't be groomed without sedation.**
-Most can, with the right setup: a quiet room, no other animals, slow handling, and a groomer
+Most can, with the right setup: a calm room, slow handling, and a groomer
 who reads the cat.
