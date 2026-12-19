@@ -26,7 +26,7 @@ includes:
   - "Ears cleaned"
 faq:
   - q: "Do you sedate cats?"
-    a: "No. Sedation is a vet decision, not a grooming one. We work slowly in a quiet, dog-free window so most cats can be groomed without it. If your cat needs sedation, we'll refer you to a fear-free vet."
+    a: "No. Sedation is a vet decision, not a grooming one. We work slowly and patiently so most cats can be groomed without it. If your cat needs sedation, we'll refer you to a fear-free vet."
   - q: "What if my cat is matted?"
     a: "We comb out what's safe to comb. For severe matting close to the skin, a sanitary shave is often the kindest path — we'll explain the options and let you decide."
   - q: "Lion cut or comb cut — which is right?"
