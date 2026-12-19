@@ -11,6 +11,10 @@
   --color-ink: #1c1a17;
   --color-mist: #d8d3c7;
   --color-clay: #b48a6c;
+  /* Darker accents for small text: 4.5:1 or better on every section background. */
+  --color-clay-deep: #80593a;
+  --color-sage-deep: #4f6150;
+  --color-rose-deep: #8a4f45;
   --color-rose: #e8c7c0;
   --color-sage: #93a392;
   --color-ocean: #6a8aa3;
@@ -26,7 +30,10 @@ html {
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  font-size: 17px;
+  /* 17px at default settings, but still scales with the reader's own browser text size. */
+  font-size: 106.25%;
+  /* Keep in-page jumps clear of the sticky header. */
+  scroll-padding-top: 6rem;
 }
 
 body {
@@ -51,6 +58,19 @@ body {
 
 a {
   text-underline-offset: 4px;
+}
+
+/* One clear keyboard focus ring everywhere, including form fields. */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+  /* Light halo so the ring also shows on dark backgrounds. */
+  box-shadow: 0 0 0 5px var(--color-cream);
+}
+
+a,
+button {
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -12,7 +12,7 @@ const path = Astro.url.pathname;
     <nav aria-label="Primary" class="hidden md:block">
       <ul class="flex items-center gap-7 text-sm">
         {NAV.map((item) => {
-          const active = path === item.href || path.startsWith(item.href + "/");
+          const active = path.startsWith(item.href);
           return (
             <li>
               <a
@@ -30,20 +30,20 @@ const path = Astro.url.pathname;
 
     <div class="flex items-center gap-3">
       <a
-        href="/book"
-        class="hidden sm:inline-flex items-center rounded-full bg-[var(--color-ink)] px-4 py-2 text-sm text-[var(--color-cream)] hover:bg-black"
+        href="/book/"
+        class="inline-flex min-h-11 items-center rounded-full bg-[var(--color-ink)] px-5 py-2 text-sm text-[var(--color-cream)] hover:bg-black"
       >
         Book
       </a>
       <button
         type="button"
-        class="md:hidden inline-flex items-center justify-center rounded-full border border-black/15 p-2"
+        class="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/15"
         aria-label="Open menu"
         aria-controls="mobile-nav"
         aria-expanded="false"
         data-menu-toggle
       >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
           <path d="M3 6h18M3 12h18M3 18h18" />
         </svg>
       </button>
@@ -59,11 +59,11 @@ const path = Astro.url.pathname;
     <ul class="flex flex-col px-6 py-4">
       {NAV.map((item) => (
         <li>
-          <a class="block py-2 text-base" href={item.href}>{item.label}</a>
+          <a class="block py-3 text-base" href={item.href}>{item.label}</a>
         </li>
       ))}
       <li class="mt-2">
-        <a class="inline-flex w-full justify-center rounded-full bg-[var(--color-ink)] px-4 py-3 text-sm text-[var(--color-cream)]" href="/book">
+        <a class="inline-flex w-full justify-center rounded-full bg-[var(--color-ink)] px-4 py-3 text-sm text-[var(--color-cream)]" href="/book/">
           Book an appointment
         </a>
       </li>
@@ -75,9 +75,17 @@ const path = Astro.url.pathname;
   const btn = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
   const panel = document.querySelector<HTMLElement>("[data-menu-panel]");
   if (btn && panel) {
-    btn.addEventListener("click", () => {
-      const open = panel.classList.toggle("hidden") === false;
+    const setOpen = (open: boolean) => {
+      panel.classList.toggle("hidden", !open);
       btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    };
+    btn.addEventListener("click", () => setOpen(panel.classList.contains("hidden")));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !panel.classList.contains("hidden")) {
+        setOpen(false);
+        btn.focus();
+      }
     });
   }
 </script>

@@ -19,7 +19,7 @@ const addOns = all.filter((s) => s.data.addOn);
     <p class="-mt-6 mb-12 max-w-3xl text-base text-black/70">
       Prices start here. Breed, size, and coat condition can add to it, and you'll know the
       number before we begin — never after. Want a quote for your pet? Tell us the breed and
-      the last groom date when you <a href="/book" class="underline underline-offset-4 hover:text-black">book</a>.
+      the last groom date when you <a href="/book/" class="underline underline-offset-4 hover:text-black">book</a>.
     </p>
 
     <div class="grid gap-12 lg:grid-cols-2">
@@ -33,14 +33,14 @@ const addOns = all.filter((s) => s.data.addOn);
                   <h3 class="font-display text-2xl group-hover:underline">{s.data.title}</h3>
                   {s.data.priceFrom ? (
                     <p class="whitespace-nowrap text-sm">
-                      <span class="text-black/55">from</span>
+                      <span class="text-black/60">from</span>
                       <span class="ml-1 font-medium">${s.data.priceFrom}</span>
                     </p>
                   ) : (
-                    <p class="whitespace-nowrap text-xs uppercase tracking-wider text-black/45">Quoted in person</p>
+                    <p class="whitespace-nowrap text-xs uppercase tracking-wider text-black/60">Quoted in person</p>
                   )}
                 </div>
-                {s.data.duration && <p class="mt-1 text-xs uppercase tracking-wider text-black/50">{s.data.duration}</p>}
+                {s.data.duration && <p class="mt-1 text-xs uppercase tracking-wider text-black/60">{s.data.duration}</p>}
                 <p class="mt-3 text-sm text-black/75">{s.data.summary}</p>
                 {s.data.includes.length > 0 && (
                   <ul class="mt-4 space-y-1 text-sm text-black/70">
@@ -64,14 +64,14 @@ const addOns = all.filter((s) => s.data.addOn);
                   <h3 class="font-display text-2xl group-hover:underline">{s.data.title}</h3>
                   {s.data.priceFrom ? (
                     <p class="whitespace-nowrap text-sm">
-                      <span class="text-black/55">from</span>
+                      <span class="text-black/60">from</span>
                       <span class="ml-1 font-medium">${s.data.priceFrom}</span>
                     </p>
                   ) : (
-                    <p class="whitespace-nowrap text-xs uppercase tracking-wider text-black/45">Quoted in person</p>
+                    <p class="whitespace-nowrap text-xs uppercase tracking-wider text-black/60">Quoted in person</p>
                   )}
                 </div>
-                {s.data.duration && <p class="mt-1 text-xs uppercase tracking-wider text-black/50">{s.data.duration}</p>}
+                {s.data.duration && <p class="mt-1 text-xs uppercase tracking-wider text-black/60">{s.data.duration}</p>}
                 <p class="mt-3 text-sm text-black/75">{s.data.summary}</p>
                 {s.data.includes.length > 0 && (
                   <ul class="mt-4 space-y-1 text-sm text-black/70">
@@ -117,7 +117,7 @@ const addOns = all.filter((s) => s.data.addOn);
       <li><strong class="text-black">Late & no-show.</strong> A 50% fee for no-shows or cancellations under 24 hours, so we can keep prices fair.</li>
     </ul>
     <p class="mt-8 text-sm text-black/60">
-      New here? Everything above and more is on the <a href="/first-visit" class="underline underline-offset-4 hover:text-black">first-visit page</a>.
+      New here? Everything above and more is on the <a href="/first-visit/" class="underline underline-offset-4 hover:text-black">first-visit page</a>.
     </p>
   </Section>
 </BaseLayout>

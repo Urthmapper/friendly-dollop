@@ -60,14 +60,14 @@ const hasCaptions = kind === "video" && captions.length > 0;
       />
     ) : (
       <div class="hidden h-full w-full items-center justify-center bg-gradient-to-br from-[var(--color-rose)] via-[var(--color-bone)] to-[var(--color-sage)] motion-reduce:flex">
-        <span class="font-display text-2xl text-black/40">[ studio video ]</span>
+        <span class="font-display text-2xl text-black/60">[ studio video ]</span>
       </div>
     )
   )}
 
   {kind === "placeholder" && (
     <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--color-rose)] via-[var(--color-bone)] to-[var(--color-sage)]">
-      <span class="font-display text-2xl text-black/40">[ studio photo ]</span>
+      <span class="font-display text-2xl text-black/60">[ studio photo ]</span>
     </div>
   )}
 </div>

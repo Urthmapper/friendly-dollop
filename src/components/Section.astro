@@ -31,11 +31,11 @@ const bgClass =
 
 const accentClass =
   accent === "clay"
-    ? "text-[var(--color-clay)]"
+    ? "text-[var(--color-clay-deep)]"
     : accent === "sage"
-    ? "text-[color-mix(in_oklab,var(--color-sage)_85%,var(--color-ink))]"
+    ? "text-[var(--color-sage-deep)]"
     : accent === "rose"
-    ? "text-[color-mix(in_oklab,var(--color-clay)_70%,var(--color-rose))]"
+    ? "text-[var(--color-rose-deep)]"
     : "text-current/60";
 ---
 <section id={id} class={`py-20 md:py-28 ${bgClass} ${cls}`}>
