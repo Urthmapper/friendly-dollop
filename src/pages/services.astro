@@ -37,17 +37,17 @@ const addOns = all.filter((s) => s.data.addOn);
                       <span class="ml-1 font-medium">${s.data.priceFrom}</span>
                     </p>
                   ) : (
-                    <p class="whitespace-nowrap text-xs uppercase tracking-wider text-black/60">Quoted in person</p>
+                    <p class="whitespace-nowrap text-sm font-semibold text-black/60">Quoted in person</p>
                   )}
                 </div>
-                {s.data.duration && <p class="mt-1 text-xs uppercase tracking-wider text-black/60">{s.data.duration}</p>}
+                {s.data.duration && <p class="mt-1 text-sm font-semibold text-black/60">{s.data.duration}</p>}
                 <p class="mt-3 text-sm text-black/75">{s.data.summary}</p>
                 {s.data.includes.length > 0 && (
                   <ul class="mt-4 space-y-1 text-sm text-black/70">
-                    {s.data.includes.map((i) => <li class="flex gap-2"><span class="text-[var(--color-clay)]">·</span> {i}</li>)}
+                    {s.data.includes.map((i) => <li class="flex gap-2"><span class="text-[var(--color-poodle)]">·</span> {i}</li>)}
                   </ul>
                 )}
-                <p class="mt-4 text-sm underline underline-offset-4">Details & booking →</p>
+                <p class="mt-4 text-sm underline underline-offset-4">Details & booking</p>
               </a>
             </li>
           ))}
@@ -68,17 +68,17 @@ const addOns = all.filter((s) => s.data.addOn);
                       <span class="ml-1 font-medium">${s.data.priceFrom}</span>
                     </p>
                   ) : (
-                    <p class="whitespace-nowrap text-xs uppercase tracking-wider text-black/60">Quoted in person</p>
+                    <p class="whitespace-nowrap text-sm font-semibold text-black/60">Quoted in person</p>
                   )}
                 </div>
-                {s.data.duration && <p class="mt-1 text-xs uppercase tracking-wider text-black/60">{s.data.duration}</p>}
+                {s.data.duration && <p class="mt-1 text-sm font-semibold text-black/60">{s.data.duration}</p>}
                 <p class="mt-3 text-sm text-black/75">{s.data.summary}</p>
                 {s.data.includes.length > 0 && (
                   <ul class="mt-4 space-y-1 text-sm text-black/70">
-                    {s.data.includes.map((i) => <li class="flex gap-2"><span class="text-[var(--color-clay)]">·</span> {i}</li>)}
+                    {s.data.includes.map((i) => <li class="flex gap-2"><span class="text-[var(--color-poodle)]">·</span> {i}</li>)}
                   </ul>
                 )}
-                <p class="mt-4 text-sm underline underline-offset-4">Details & booking →</p>
+                <p class="mt-4 text-sm underline underline-offset-4">Details & booking</p>
               </a>
             </li>
           ))}
@@ -103,7 +103,7 @@ const addOns = all.filter((s) => s.data.addOn);
               )}
             </div>
             <p class="mt-3 flex-1 text-sm text-black/70">{s.data.summary}</p>
-            <p class="mt-4 text-xs underline underline-offset-4">Read more →</p>
+            <p class="mt-4 text-xs underline underline-offset-4">Read more</p>
           </a>
         </li>
       ))}

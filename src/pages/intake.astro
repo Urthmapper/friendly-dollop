@@ -46,7 +46,7 @@ const maxPets = 4;
 
       <!-- Owner -->
       <fieldset class="rounded-3xl border border-black/10 bg-white p-6 md:p-8">
-        <legend class="px-2 text-xs uppercase tracking-[0.22em] text-black/60">Owner's info</legend>
+        <legend class="px-2 text-sm font-semibold text-black/60">Owner's info</legend>
         <div class="mt-2 grid gap-5 md:grid-cols-2">
           <label class="block">
             <span class="text-sm">First name *</span>
@@ -69,7 +69,7 @@ const maxPets = 4;
 
       <!-- Pets -->
       <fieldset class="rounded-3xl border border-black/10 bg-white p-6 md:p-8">
-        <legend class="px-2 text-xs uppercase tracking-[0.22em] text-black/60">Pet's info</legend>
+        <legend class="px-2 text-sm font-semibold text-black/60">Pet's info</legend>
         <p class="mt-2 text-sm text-black/65">Add details for each pet. You can add up to {maxPets}.</p>
 
         <div id="pets" class="mt-6 space-y-6">
@@ -141,11 +141,11 @@ const maxPets = 4;
 
       <!-- Services -->
       <fieldset class="rounded-3xl border border-black/10 bg-white p-6 md:p-8">
-        <legend class="px-2 text-xs uppercase tracking-[0.22em] text-black/60">Services requested</legend>
+        <legend class="px-2 text-sm font-semibold text-black/60">Services requested</legend>
         <p class="mt-2 text-sm text-black/65">Pick the service(s) you'd like for your pet(s). *</p>
         <ul class="mt-5 grid gap-3">
           <li>
-            <label class="flex items-start gap-3 rounded-2xl border border-black/15 p-4 cursor-pointer hover:border-black/40 has-[:checked]:border-black has-[:checked]:bg-[var(--color-bone)]">
+            <label class="flex items-start gap-3 rounded-2xl border border-black/15 p-4 cursor-pointer hover:border-black/40 has-[:checked]:border-black has-[:checked]:bg-[var(--color-tub)]">
               <input type="checkbox" name="services" value="Full Groom" class="mt-1" />
               <span>
                 <span class="font-medium">Full Groom</span>
@@ -154,7 +154,7 @@ const maxPets = 4;
             </label>
           </li>
           <li>
-            <label class="flex items-start gap-3 rounded-2xl border border-black/15 p-4 cursor-pointer hover:border-black/40 has-[:checked]:border-black has-[:checked]:bg-[var(--color-bone)]">
+            <label class="flex items-start gap-3 rounded-2xl border border-black/15 p-4 cursor-pointer hover:border-black/40 has-[:checked]:border-black has-[:checked]:bg-[var(--color-tub)]">
               <input type="checkbox" name="services" value="Bath & Brush / Tidy-Up" class="mt-1" />
               <span>
                 <span class="font-medium">Bath & Brush / Tidy-Up</span>
@@ -163,7 +163,7 @@ const maxPets = 4;
             </label>
           </li>
           <li>
-            <label class="flex items-start gap-3 rounded-2xl border border-black/15 p-4 cursor-pointer hover:border-black/40 has-[:checked]:border-black has-[:checked]:bg-[var(--color-bone)]">
+            <label class="flex items-start gap-3 rounded-2xl border border-black/15 p-4 cursor-pointer hover:border-black/40 has-[:checked]:border-black has-[:checked]:bg-[var(--color-tub)]">
               <input type="checkbox" name="services" value="Cat Grooming" class="mt-1" />
               <span>
                 <span class="font-medium">Cat Grooming</span>
@@ -176,7 +176,7 @@ const maxPets = 4;
 
       <!-- Add-ons -->
       <fieldset class="rounded-3xl border border-black/10 bg-white p-6 md:p-8">
-        <legend class="px-2 text-xs uppercase tracking-[0.22em] text-black/60">Added extras</legend>
+        <legend class="px-2 text-sm font-semibold text-black/60">Added extras</legend>
         <p class="mt-2 text-sm text-black/65">Optional spa add-ons. Pricing may vary slightly with coat density and product use.</p>
         <ul class="mt-5 grid gap-3 md:grid-cols-2">
           {[
@@ -187,7 +187,7 @@ const maxPets = 4;
             ["Blueberry Oatmeal Facial & Full Body Conditioning", "$15+", "Tearless face wash + full-body conditioning soak"],
           ].map(([name, price, desc]) => (
             <li>
-              <label class="flex items-start gap-3 rounded-2xl border border-black/15 p-4 cursor-pointer hover:border-black/40 has-[:checked]:border-black has-[:checked]:bg-[var(--color-bone)]">
+              <label class="flex items-start gap-3 rounded-2xl border border-black/15 p-4 cursor-pointer hover:border-black/40 has-[:checked]:border-black has-[:checked]:bg-[var(--color-tub)]">
                 <input type="checkbox" name="addons" value={name} class="mt-1" />
                 <span>
                   <span class="flex items-baseline justify-between gap-3">
@@ -204,7 +204,7 @@ const maxPets = 4;
 
       <!-- Appointment -->
       <fieldset class="rounded-3xl border border-black/10 bg-white p-6 md:p-8">
-        <legend class="px-2 text-xs uppercase tracking-[0.22em] text-black/60">Preferred appointment</legend>
+        <legend class="px-2 text-sm font-semibold text-black/60">Preferred appointment</legend>
         <p class="mt-2 text-sm text-black/65">
           Drop-off windows start each day at 7:30 AM and run until 10:30 AM. Pickup at 2 PM.
         </p>
@@ -235,7 +235,7 @@ const maxPets = 4;
           <p class="text-xs text-black/60">
             We confirm every booking by email or text within one business day.
           </p>
-          <button type="submit" class="rounded-full bg-[var(--color-ink)] px-5 py-3 text-sm text-[var(--color-cream)] hover:bg-black">
+          <button type="submit" class="rounded-full bg-[var(--color-pacific)] px-5 py-3 text-sm text-[var(--color-suds)] hover:bg-black">
             Submit booking request
           </button>
         </div>
@@ -272,7 +272,7 @@ const maxPets = 4;
       <input name="notes" />
     </form>
 
-    <p id="thanks" class="mt-8 hidden rounded-2xl bg-[var(--color-sage)]/30 p-5" data-thanks>
+    <p id="thanks" class="mt-8 hidden rounded-2xl bg-[var(--color-tub)]/30 p-5" data-thanks>
       <strong>Thanks — your request is in.</strong> We'll confirm by email or text within one business day. Want a slot locked in now? <a class="underline" href="/book#scheduler">Pick a time on the calendar</a>.
     </p>
   </Section>

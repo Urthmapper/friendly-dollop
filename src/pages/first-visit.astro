@@ -48,7 +48,7 @@ const faqSchema = {
       {steps.map((step, i) => (
         <li>
           <div class="flex items-center gap-3">
-            <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-cream)] font-display text-base text-[var(--color-clay-deep)] ring-1 ring-black/15">
+            <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-suds)] font-display text-base text-[var(--color-raspberry)] ring-1 ring-black/15">
               {String(i + 1).padStart(2, "0")}
             </span>
             {i < steps.length - 1 && <span aria-hidden="true" class="hidden h-px flex-1 bg-black/15 md:block"></span>}
@@ -63,15 +63,15 @@ const faqSchema = {
   <Section eyebrow="What to bring" title="Three things." bg="bone">
     <ul class="grid gap-6 md:grid-cols-3 text-[15px] leading-relaxed text-black/75">
       <li class="rounded-2xl border border-black/10 bg-white p-6">
-        <p class="text-xs uppercase tracking-[0.22em] text-[var(--color-clay-deep)]">Vaccination records</p>
+        <p class="text-sm font-semibold text-[var(--color-raspberry)]">Vaccination records</p>
         <p class="mt-3">Dogs: rabies and DHPP. Cats: FVRCP. A photo on your phone is fine. First visit only, then we keep it on file.</p>
       </li>
       <li class="rounded-2xl border border-black/10 bg-white p-6">
-        <p class="text-xs uppercase tracking-[0.22em] text-[var(--color-clay-deep)]">A reference photo</p>
+        <p class="text-sm font-semibold text-[var(--color-raspberry)]">A reference photo</p>
         <p class="mt-3">If you have a look in mind, show us. "Like last time but shorter" works too. If you don't know, {SITE.founder.short} will suggest something that suits the coat.</p>
       </li>
       <li class="rounded-2xl border border-black/10 bg-white p-6">
-        <p class="text-xs uppercase tracking-[0.22em] text-[var(--color-clay-deep)]">The honest version</p>
+        <p class="text-sm font-semibold text-[var(--color-raspberry)]">The honest version</p>
         <p class="mt-3">Nervous around clippers? Hates the dryer? Bit someone once? Tell us. It changes how we work and it's never a reason to say no.</p>
       </li>
     </ul>
@@ -86,7 +86,7 @@ const faqSchema = {
               <h3 class="font-display text-2xl group-hover:underline">{s.data.title}</h3>
               {s.data.priceFrom && <p class="whitespace-nowrap text-sm"><span class="text-black/60">from</span> <span class="font-medium">${s.data.priceFrom}</span></p>}
             </div>
-            {s.data.duration && <p class="mt-1 text-xs uppercase tracking-wider text-black/60">{s.data.duration}</p>}
+            {s.data.duration && <p class="mt-1 text-sm font-semibold text-black/60">{s.data.duration}</p>}
             <p class="mt-3 text-sm text-black/70">{s.data.summary}</p>
           </a>
         </li>
@@ -130,7 +130,7 @@ const faqSchema = {
         <p class="mt-4 max-w-md text-current/75">Pick a drop-off time and fill in the short intake. {SITE.founder.short} will confirm.</p>
       </div>
       <div class="flex flex-wrap gap-3 md:justify-end">
-        <a href="/book/" class="rounded-full bg-[var(--color-cream)] px-5 py-3 text-sm text-[var(--color-ink)] hover:bg-white">Book online</a>
+        <a href="/book/" class="rounded-full bg-[var(--color-suds)] px-5 py-3 text-sm text-[var(--color-pacific)] hover:bg-white">Book online</a>
         <a href={SITE.phoneHref} class="rounded-full border border-white/30 px-5 py-3 text-sm hover:border-white/70">Call {SITE.phone}</a>
       </div>
     </div>

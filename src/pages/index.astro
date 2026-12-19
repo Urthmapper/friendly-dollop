@@ -54,53 +54,58 @@ const updates = [
 ---
 
 <BaseLayout>
-  <section class="relative">
-    <div class="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-12 md:px-10 md:py-24">
-      <div class="md:col-span-7">
-        <p class="text-xs uppercase tracking-[0.22em] text-black/60">Santa Monica · Since {SITE.founded}</p>
-        <h1 class="mt-5 font-display text-5xl leading-[1.02] md:text-7xl">
-          Gentle Grooming.<br class="hidden md:block" />
-          <span class="italic text-[var(--color-clay)]">Tail-Wagging Results.</span>
-        </h1>
-        <p class="mt-7 max-w-lg text-lg leading-snug text-black/75 md:text-xl">
-          Scissor-finished by hand. Honest prices.
+  <section class="overflow-x-clip">
+    <div class="mx-auto grid max-w-7xl items-start gap-x-12 gap-y-10 px-6 pb-36 pt-12 md:grid-cols-12 md:px-10 md:pb-32 md:pt-16">
+      <h1 class="font-display text-[clamp(2.75rem,7.4vw,6.25rem)] leading-[1.02] md:col-span-12">
+        Gentle grooming.<br class="hidden md:block" />
+        Tail-wagging results.
+      </h1>
+      <div class="md:col-span-6 md:pt-6">
+        <p class="max-w-md text-lg leading-snug text-black/75 md:text-xl">
+          Cat and dog grooming on Lincoln Boulevard since {SITE.founded}. Scissor-finished by hand, at honest prices.
         </p>
         <div class="mt-8 flex flex-wrap items-center gap-3">
-          <a href="/book/" class="inline-flex items-center rounded-full bg-[var(--color-ink)] px-6 py-3.5 text-sm text-[var(--color-cream)] hover:bg-black">
-            Book online
+          <a href="/book/" class="inline-flex min-h-12 items-center rounded-full bg-[var(--color-pacific)] px-6 text-[15px] font-medium text-[var(--color-suds)] hover:bg-[var(--color-raspberry)]">
+            Book a drop-off
           </a>
-          <a href={SITE.phoneHref} class="inline-flex items-center gap-2 rounded-full border border-black/15 px-5 py-3.5 text-sm hover:border-black/40 hover:bg-white">
+          <a href={SITE.phoneHref} class="inline-flex min-h-12 items-center gap-2 rounded-full border border-black/25 px-5 text-[15px] hover:border-black hover:bg-white">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
             </svg>
-            Call {SITE.founder.short} · {SITE.phone}
+            Call {SITE.founder.short} at {SITE.phone}
           </a>
         </div>
-        <a href="/reviews/" class="mt-7 inline-flex items-center gap-3 text-sm text-black/65 hover:text-black">
-          <span class="tracking-widest text-[var(--color-clay)]" aria-hidden="true">★★★★★</span>
-          <span>{avgRating} on Google · {reviewCount} reviews</span>
-        </a>
-        <p class="mt-10 text-sm text-black/60">
-          Tue – Sat · drop-off 7:30 – 10:30 AM · <a href="/first-visit/" class="underline underline-offset-4 hover:text-black">First visit? Start here</a>
+        <p class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-black/70">
+          <a href="/reviews/" class="inline-flex items-center gap-2 hover:text-black">
+            <span class="tracking-widest text-[var(--color-poodle)]" aria-hidden="true">★★★★★</span>
+            <span>{avgRating} on Google, {reviewCount} reviews</span>
+          </a>
+          <a href="/first-visit/" class="underline underline-offset-4 hover:text-black">First visit? Start here</a>
         </p>
       </div>
 
-      <aside class="md:col-span-5 md:pl-6">
-        <div class="relative">
-          <span
-            aria-hidden="true"
-            class="absolute inset-0 -z-10 rounded-3xl bg-[var(--color-clay)] opacity-35 translate-x-3 translate-y-3 md:translate-x-4 md:translate-y-4"
-          ></span>
-          <HeroMedia />
+      <div class="relative md:col-span-5 md:col-start-8">
+        <HeroMedia />
+
+        <!-- The card every salon hands you on the way out, with the facts a new client needs. -->
+        <div class="appointment-card absolute -bottom-24 left-4 w-[17rem] -rotate-3 rounded-md bg-[var(--color-butter)] px-6 pb-5 pt-9 text-[var(--color-pacific)] md:-bottom-16 md:-left-20 md:w-[19rem]">
+          <span aria-hidden="true" class="absolute left-1/2 top-3 h-3 w-3 -translate-x-1/2 rounded-full bg-[var(--color-suds)]"></span>
+          <p class="font-display text-2xl leading-none">{SITE.name}</p>
+          <p class="mt-1.5 text-sm">{SITE.address.street.replace("Boulevard", "Blvd")}, {SITE.address.city}</p>
+          <dl class="mt-4 space-y-1.5 border-t border-dashed border-black/40 pt-4 text-[15px]">
+            <div class="flex justify-between gap-4"><dt>Open</dt><dd class="font-semibold">Tuesday to Saturday</dd></div>
+            <div class="flex justify-between gap-4"><dt>Drop off</dt><dd class="font-semibold">7:30 to 10:30 AM</dd></div>
+            <div class="flex justify-between gap-4"><dt>Pick up</dt><dd class="font-semibold">2 PM</dd></div>
+          </dl>
         </div>
-      </aside>
+      </div>
     </div>
   </section>
 
   <Section eyebrow="The studio" title="Two hands, one table, since 2004." bg="bone" accent="clay">
     <div class="grid items-center gap-10 md:grid-cols-12">
       <div class="md:col-span-5">
-        <div class="relative aspect-[4/5] overflow-hidden rounded-3xl bg-[var(--color-mist)]">
+        <div class="relative aspect-[4/5] overflow-hidden rounded-3xl bg-[var(--color-tub)]">
           <Picture
             src={founderPhoto}
             formats={["avif", "webp"]}
@@ -128,7 +133,7 @@ const updates = [
           do. He passed in 2022. The way we work is still his way.
         </p>
         <p class="mt-6 font-display text-xl italic text-black/70">— {SITE.founder.short}</p>
-        <a href="/about/" class="mt-6 inline-block text-sm underline underline-offset-4 hover:text-black">More about the studio →</a>
+        <a href="/about/" class="mt-6 inline-block text-sm underline underline-offset-4 hover:text-black">More about the studio</a>
       </div>
     </div>
   </Section>
@@ -144,7 +149,7 @@ const updates = [
           <a href={`/services/${s.id}/`} class="group flex h-full flex-col rounded-2xl border border-black/10 bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-md">
             <div class="flex items-start justify-between gap-4">
               <h3 class="font-display text-2xl group-hover:underline">{s.data.title}</h3>
-              <span class="rounded-full border border-black/10 px-2 py-0.5 text-[11px] uppercase tracking-wider text-black/60">
+              <span class="rounded-full border border-black/10 px-2 py-0.5 text-sm font-semibold text-black/60">
                 {s.data.species === "both" ? "all" : s.data.species}
               </span>
             </div>
@@ -158,7 +163,7 @@ const updates = [
       ))}
     </ul>
     <div class="mt-10">
-      <a href="/services/" class="text-sm underline underline-offset-4 hover:text-black">All services & pricing →</a>
+      <a href="/services/" class="text-sm underline underline-offset-4 hover:text-black">All services & pricing</a>
     </div>
   </Section>
 
@@ -171,16 +176,16 @@ const updates = [
           ready. Nothing surprises you, including the price.
         </p>
         <ul class="mt-8 space-y-3 text-[15px] text-black/75">
-          <li class="flex gap-3"><span class="text-[var(--color-clay)]">·</span> If a groom will cost more than quoted, you hear it before we begin.</li>
-          <li class="flex gap-3"><span class="text-[var(--color-clay)]">·</span> If a groom isn't safe to finish, we stop and call you.</li>
-          <li class="flex gap-3"><span class="text-[var(--color-clay)]">·</span> Pickup is 2 PM, and you get a text the moment they're ready.</li>
+          <li class="flex gap-3"><span class="text-[var(--color-poodle)]">·</span> If a groom will cost more than quoted, you hear it before we begin.</li>
+          <li class="flex gap-3"><span class="text-[var(--color-poodle)]">·</span> If a groom isn't safe to finish, we stop and call you.</li>
+          <li class="flex gap-3"><span class="text-[var(--color-poodle)]">·</span> Pickup is 2 PM, and you get a text the moment they're ready.</li>
         </ul>
       </div>
       <div class="md:col-span-7 md:pl-6">
         <ol class="space-y-4">
           {updates.map((u) => (
             <li class="flex flex-col gap-1 sm:max-w-lg">
-              <span class="text-[11px] uppercase tracking-[0.2em] text-black/60">{u.when}</span>
+              <span class="text-sm font-semibold text-black/60">{u.when}</span>
               <p class="rounded-2xl rounded-tl-sm bg-white px-5 py-4 text-[15px] leading-relaxed text-black/85 shadow-[0_1px_0_rgba(0,0,0,0.05)]">
                 {u.text}
               </p>
@@ -201,12 +206,12 @@ const updates = [
           cuts, mat removal, a bath, nails, and ears.
         </p>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a href="/services/cat-groom/" class="rounded-full bg-[var(--color-ink)] px-5 py-3 text-sm text-[var(--color-cream)] hover:bg-black">Cat grooming, from $80</a>
+          <a href="/services/cat-groom/" class="rounded-full bg-[var(--color-pacific)] px-5 py-3 text-sm text-[var(--color-suds)] hover:bg-black">Cat grooming, from $80</a>
           <a href="/journal/cat-grooming-myths/" class="rounded-full border border-black/15 px-5 py-3 text-sm hover:border-black/40">Three myths about cat grooming</a>
         </div>
       </div>
       <div class="md:col-span-5">
-        <div class="aspect-[5/4] overflow-hidden rounded-3xl bg-[var(--color-bone)]">
+        <div class="aspect-[5/4] overflow-hidden rounded-3xl bg-[var(--color-tub)]">
           <Picture
             src={catPhoto}
             formats={["avif", "webp"]}
@@ -232,17 +237,17 @@ const updates = [
   <Section eyebrow="What we stand for" title="It's more than just grooming. It's our art form." accent="clay">
     <div class="grid gap-10 md:grid-cols-3 text-[15px] leading-relaxed text-black/75">
       <div>
-        <p class="text-xs uppercase tracking-[0.22em] text-[var(--color-clay-deep)]">Gentle &amp; safe</p>
+        <p class="text-sm font-semibold text-[var(--color-raspberry)]">Gentle &amp; safe</p>
         <h3 class="mt-2 font-display text-xl text-black">Comfort first, every visit.</h3>
         <p class="mt-3">Calm rooms and slow handling so cats and dogs feel safe, not stressed. No rushed hands.</p>
       </div>
       <div>
-        <p class="text-xs uppercase tracking-[0.22em] text-[var(--color-clay-deep)]">Precision &amp; craft</p>
+        <p class="text-sm font-semibold text-[var(--color-raspberry)]">Precision &amp; craft</p>
         <h3 class="mt-2 font-display text-xl text-black">Hand-finished, every cut.</h3>
         <p class="mt-3">Scissor finishing on every groom, a real eye for line and proportion, and the patience to do it right. Grooming, done well, is an art form.</p>
       </div>
       <div>
-        <p class="text-xs uppercase tracking-[0.22em] text-[var(--color-clay-deep)]">Honest value</p>
+        <p class="text-sm font-semibold text-[var(--color-raspberry)]">Honest value</p>
         <h3 class="mt-2 font-display text-xl text-black">High-end work, neighborhood prices.</h3>
         <p class="mt-3">We've been on Lincoln since {SITE.founded} and we intend to stay affordable. Quality stays high, prices stay fair, and you always know the number before we start.</p>
       </div>
@@ -254,9 +259,9 @@ const updates = [
     <ReviewsSchema includeReviews featuredOnly />
     <div class="mt-10 flex flex-wrap gap-x-6 gap-y-2">
       {reviewCount > 3 && (
-        <a href="/reviews/" class="text-sm underline underline-offset-4 hover:text-black">Read all reviews →</a>
+        <a href="/reviews/" class="text-sm underline underline-offset-4 hover:text-black">Read all reviews</a>
       )}
-      <a href={SITE.social.google} class="text-sm underline underline-offset-4 hover:text-black">Leave a Google review →</a>
+      <a href={SITE.social.google} class="text-sm underline underline-offset-4 hover:text-black">Leave a Google review</a>
     </div>
   </Section>
 
@@ -265,7 +270,7 @@ const updates = [
       {journal.map((p) => (
         <li>
           <a href={`/journal/${p.id}/`} class="group block rounded-2xl border border-black/10 bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-md">
-            <p class="text-xs uppercase tracking-[0.2em] text-black/60">
+            <p class="text-sm font-semibold text-black/60">
               {p.data.pubDate.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}
             </p>
             <h3 class="mt-3 font-display text-2xl group-hover:underline">{p.data.title}</h3>
@@ -284,12 +289,12 @@ const updates = [
       <div class="md:col-span-5 flex flex-col justify-between">
         <div class="space-y-5 text-[15px] leading-relaxed text-black/75">
           <div>
-            <p class="text-xs uppercase tracking-[0.22em] text-black/60">Address</p>
+            <p class="text-sm font-semibold text-black/60">Address</p>
             <p class="mt-2">3013 Lincoln Boulevard<br />Santa Monica, CA 90405</p>
             <p class="mt-2 text-sm text-black/60">Street parking on Lincoln and the side streets. Look for our sign and walk in.</p>
           </div>
           <div>
-            <p class="text-xs uppercase tracking-[0.22em] text-black/60">Hours</p>
+            <p class="text-sm font-semibold text-black/60">Hours</p>
             <ul class="mt-2 space-y-1">
               {SITE.hoursDetailed.map((h) => (
                 <li class="flex justify-between gap-6"><span>{h.day}</span><span class="text-black/60">{h.hours}</span></li>
@@ -300,7 +305,7 @@ const updates = [
             <HolidayClosures />
           </div>
           <div>
-            <p class="text-xs uppercase tracking-[0.22em] text-black/60">Reach us</p>
+            <p class="text-sm font-semibold text-black/60">Reach us</p>
             <p class="mt-2">
               <a class="hover:underline" href={SITE.phoneHref}>{SITE.phone}</a>
             </p>
@@ -323,7 +328,7 @@ const updates = [
         </p>
       </div>
       <div class="flex flex-wrap gap-3 md:justify-end">
-        <a href="/book/" class="rounded-full bg-[var(--color-cream)] px-5 py-3 text-sm text-[var(--color-ink)] hover:bg-white">
+        <a href="/book/" class="rounded-full bg-[var(--color-suds)] px-5 py-3 text-sm text-[var(--color-pacific)] hover:bg-white">
           Book online
         </a>
         <a href={SITE.phoneHref} class="rounded-full border border-white/30 px-5 py-3 text-sm hover:border-white/70">

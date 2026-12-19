@@ -21,7 +21,7 @@ const items: (GalleryItem & { feature?: boolean })[] = [
   <Section eyebrow="Gallery" title="Recent grooms.">
     <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 auto-rows-[minmax(0,1fr)]">
       {items.map((it, i) => (
-        <li class={`overflow-hidden rounded-2xl bg-[var(--color-bone)] ${it.feature ? "col-span-2 row-span-2" : ""}`}>
+        <li class={`overflow-hidden rounded-2xl bg-[var(--color-tub)] ${it.feature ? "col-span-2 row-span-2" : ""}`}>
           <figure class="group relative h-full">
             <Picture
               src={it.src}
@@ -33,7 +33,7 @@ const items: (GalleryItem & { feature?: boolean })[] = [
               decoding="async"
               class="block h-full w-full object-cover aspect-square transition duration-500 group-hover:scale-[1.02]"
             />
-            <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-3 text-[11px] uppercase tracking-wider text-white opacity-0 transition group-hover:opacity-100">
+            <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-3 text-sm font-semibold text-white opacity-0 transition group-hover:opacity-100">
               {it.caption}
             </figcaption>
           </figure>

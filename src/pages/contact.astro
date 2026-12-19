@@ -15,21 +15,21 @@ const band = [galleryItems.pupSweater, galleryItems.tabby, galleryItems.pomMix];
     <div class="grid gap-12 md:grid-cols-12">
       <div class="md:col-span-5 space-y-8">
         <div>
-          <p class="text-xs uppercase tracking-[0.22em] text-black/60">Visit</p>
+          <p class="text-sm font-semibold text-black/60">Visit</p>
           <address class="mt-3 not-italic text-base">
             {SITE.address.street}<br />
             {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}
           </address>
         </div>
         <div>
-          <p class="text-xs uppercase tracking-[0.22em] text-black/60">Reach us</p>
+          <p class="text-sm font-semibold text-black/60">Reach us</p>
           <p class="mt-3">
             <a class="hover:underline" href={SITE.phoneHref}>{SITE.phone}</a><br />
             <a class="hover:underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>
           </p>
         </div>
         <div>
-          <p class="text-xs uppercase tracking-[0.22em] text-black/60">Hours</p>
+          <p class="text-sm font-semibold text-black/60">Hours</p>
           <ul class="mt-3 space-y-1 text-sm">
             {SITE.hours.map((h) => (
               <li class="flex justify-between gap-6"><span>{h.day}</span><span class="text-black/60">{h.hours}</span></li>
@@ -88,13 +88,13 @@ const band = [galleryItems.pupSweater, galleryItems.tabby, galleryItems.pomMix];
 
           <div class="flex items-center justify-between gap-4">
             <p class="text-xs text-black/60">We reply within one business day.</p>
-            <button type="submit" class="rounded-full bg-[var(--color-ink)] px-5 py-3 text-sm text-[var(--color-cream)] hover:bg-black">
+            <button type="submit" class="rounded-full bg-[var(--color-pacific)] px-5 py-3 text-sm text-[var(--color-suds)] hover:bg-black">
               Send message
             </button>
           </div>
         </form>
 
-        <p id="thanks" class="mt-4 hidden rounded-2xl bg-[var(--color-sage)]/30 p-4 text-sm" data-thanks>
+        <p id="thanks" class="mt-4 hidden rounded-2xl bg-[var(--color-tub)]/30 p-4 text-sm" data-thanks>
           Thanks — your message is in. We'll be in touch within one business day.
         </p>
       </div>
