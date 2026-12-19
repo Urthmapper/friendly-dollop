@@ -229,6 +229,27 @@ const breadcrumbSchema = {
     </section>
   )}
 
+  {data.priceTable && (
+    <Section eyebrow="Pricing" title="What it costs.">
+      <div class="grid gap-6 md:grid-cols-2">
+        {data.priceTable.map((group) => (
+          <div class="rounded-2xl border border-black/10 bg-white p-6">
+            <h3 class="font-display text-2xl">{group.label}</h3>
+            <dl class="mt-4 space-y-3 text-[15px]">
+              {group.rows.map((row) => (
+                <div class="flex items-baseline justify-between gap-6 border-t border-black/10 pt-3">
+                  <dt class="text-black/75">{row.item}</dt>
+                  <dd class="font-medium">${row.price}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+      {data.priceNote && <p class="mt-6 text-sm text-black/55">{data.priceNote}</p>}
+    </Section>
+  )}
+
   {data.includes.length > 0 && (
     <Section eyebrow="What's included" title="Every visit includes:" bg="bone">
       <ul class="grid gap-3 md:grid-cols-2">
@@ -239,7 +260,7 @@ const breadcrumbSchema = {
           </li>
         ))}
       </ul>
-      {data.priceNote && <p class="mt-6 text-sm text-black/55">{data.priceNote}</p>}
+      {data.priceNote && !data.priceTable && <p class="mt-6 text-sm text-black/55">{data.priceNote}</p>}
     </Section>
   )}
 

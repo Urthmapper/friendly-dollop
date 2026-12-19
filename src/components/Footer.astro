@@ -1,4 +1,5 @@
 ---
+import HolidayClosures from "@/components/HolidayClosures.astro";
 import { SITE, NAV } from "@/consts";
 const year = new Date().getFullYear();
 ---
@@ -63,6 +64,7 @@ const year = new Date().getFullYear();
             </li>
           ))}
         </ul>
+        <HolidayClosures />
       </div>
     </div>
 

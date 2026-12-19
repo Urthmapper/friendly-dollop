@@ -1,4 +1,5 @@
 ---
+import HolidayClosures from "@/components/HolidayClosures.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Section from "@/components/Section.astro";
 import Map from "@/components/Map.astro";
@@ -34,6 +35,7 @@ const band = [galleryItems.pupSweater, galleryItems.tabby, galleryItems.pomMix];
               <li class="flex justify-between gap-6"><span>{h.day}</span><span class="text-black/60">{h.hours}</span></li>
             ))}
           </ul>
+          <HolidayClosures />
         </div>
         <p class="text-sm text-black/60">
           For appointments, please use <a class="underline" href="/book">Book an appointment</a> — it's the fastest way to a confirmed time.

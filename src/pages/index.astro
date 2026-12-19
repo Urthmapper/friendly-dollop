@@ -1,4 +1,5 @@
 ---
+import HolidayClosures from "@/components/HolidayClosures.astro";
 import { Picture } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -62,7 +63,7 @@ const updates = [
           <span class="italic text-[var(--color-clay)]">Tail-Wagging Results.</span>
         </h1>
         <p class="mt-7 max-w-lg text-lg leading-snug text-black/75 md:text-xl">
-          One pet at a time. Scissor-finished by hand. Honest prices. No kennels.
+          One pet at a time. Scissor-finished by hand. Honest prices.
         </p>
         <div class="mt-8 flex flex-wrap items-center gap-3">
           <a href="/book" class="inline-flex items-center rounded-full bg-[var(--color-ink)] px-6 py-3.5 text-sm text-[var(--color-cream)] hover:bg-black">
@@ -172,7 +173,7 @@ const updates = [
         <ul class="mt-8 space-y-3 text-[15px] text-black/75">
           <li class="flex gap-3"><span class="text-[var(--color-clay)]">·</span> If a groom will cost more than quoted, you hear it before we begin.</li>
           <li class="flex gap-3"><span class="text-[var(--color-clay)]">·</span> If a groom isn't safe to finish, we stop and call you.</li>
-          <li class="flex gap-3"><span class="text-[var(--color-clay)]">·</span> Pickup is 2 PM. Your pet is never left in a kennel waiting.</li>
+          <li class="flex gap-3"><span class="text-[var(--color-clay)]">·</span> Pickup is 2 PM, and you get a text the moment they're ready.</li>
         </ul>
       </div>
       <div class="md:col-span-7 md:pl-6">
@@ -197,10 +198,10 @@ const updates = [
         <p class="max-w-xl text-[17px] leading-relaxed text-black/75">
           Most grooming shops in Los Angeles won't take cats, or take them badly. We book cats into
           a quiet window with no dogs in the room, work slowly, and never sedate. Lion cuts, comb
-          cuts, mat removal, nails, ears, and a bath only when it's needed.
+          cuts, mat removal, a bath, nails, and ears.
         </p>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a href="/services/cat-groom/" class="rounded-full bg-[var(--color-ink)] px-5 py-3 text-sm text-[var(--color-cream)] hover:bg-black">Cat grooming, from $35</a>
+          <a href="/services/cat-groom/" class="rounded-full bg-[var(--color-ink)] px-5 py-3 text-sm text-[var(--color-cream)] hover:bg-black">Cat grooming, from $80</a>
           <a href="/journal/cat-grooming-myths" class="rounded-full border border-black/15 px-5 py-3 text-sm hover:border-black/40">Three myths about cat grooming</a>
         </div>
       </div>
@@ -296,6 +297,7 @@ const updates = [
               <li class="flex justify-between gap-6"><span>Sun – Mon</span><span class="text-black/55">Closed</span></li>
             </ul>
             <p class="mt-2 text-sm text-black/55">Drop-off 7:30 – 10:30 AM · Pickup 2 PM</p>
+            <HolidayClosures />
           </div>
           <div>
             <p class="text-xs uppercase tracking-[0.22em] text-black/55">Reach us</p>

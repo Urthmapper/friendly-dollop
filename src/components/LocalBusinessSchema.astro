@@ -37,6 +37,14 @@ const schema = {
       closes: "15:00",
     },
   ],
+  // Holiday closures: same open/close time is how schema.org marks "closed".
+  specialOpeningHoursSpecification: SITE.closures.map((c) => ({
+    "@type": "OpeningHoursSpecification",
+    validFrom: c.start,
+    validThrough: c.end,
+    opens: "00:00",
+    closes: "00:00",
+  })),
   geo: {
     "@type": "GeoCoordinates",
     latitude: 34.0095,
