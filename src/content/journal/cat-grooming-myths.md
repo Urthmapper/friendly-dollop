@@ -15,4 +15,4 @@ shaving. We only shave when the welfare math is clear, and we'll tell you honest
 
 **Myth 3: Cats can't be groomed without sedation.**
 Most can, with the right setup: a quiet room, no other animals, slow handling, and a groomer
-who reads the cat. We see one cat at a time for exactly this reason.
+who reads the cat.
