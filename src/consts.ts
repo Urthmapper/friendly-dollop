@@ -139,18 +139,18 @@ export const HERO_MEDIA = {
 } as const;
 
 export const NAV = [
-  { label: "Services", href: "/services" },
-  { label: "First Visit", href: "/first-visit" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "About", href: "/about" },
-  { label: "Journal", href: "/journal" },
-  { label: "Contact", href: "/contact" },
+  { label: "Services", href: "/services/" },
+  { label: "First Visit", href: "/first-visit/" },
+  { label: "Gallery", href: "/gallery/" },
+  { label: "About", href: "/about/" },
+  { label: "Journal", href: "/journal/" },
+  { label: "Contact", href: "/contact/" },
 ] as const;
 
 // Booking sub-routes (used by Header + Footer to link to intake/book together).
 export const BOOK_LINKS = [
-  { label: "Book online", href: "/book" },
-  { label: "New-client intake", href: "/intake" },
+  { label: "Book online", href: "/book/" },
+  { label: "New-client intake", href: "/intake/" },
 ] as const;
 
 // ─── Holiday closures ─────────────────────────────────────────────────────

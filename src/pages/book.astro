@@ -19,10 +19,10 @@ const services = (await getCollection("services"))
   <Section eyebrow="Book" title="Pick a drop-off time.">
     <div class="-mt-6 mb-10 grid gap-3 sm:max-w-xl sm:grid-cols-2" role="group" aria-label="Are you a new or returning client?">
       <a
-        href="/intake"
+        href="/intake/"
         class="flex flex-col rounded-2xl border border-black/15 bg-white p-5 transition hover:border-black/40 hover:shadow-md"
       >
-        <span class="text-xs uppercase tracking-[0.2em] text-[var(--color-clay)]">I'm new here</span>
+        <span class="text-xs uppercase tracking-[0.2em] text-[var(--color-clay-deep)]">I'm new here</span>
         <span class="mt-2 font-display text-xl">Start with the intake</span>
         <span class="mt-2 text-sm text-black/65">Two minutes. Your pet's breed, weight, coat, and temperament, so {SITE.founder.short} is ready for them. Then pick a time.</span>
       </a>
@@ -40,12 +40,12 @@ const services = (await getCollection("services"))
       <aside class="lg:col-span-4">
         <div class="space-y-6 rounded-3xl border border-black/10 bg-white p-6 text-sm text-black/75 lg:sticky lg:top-24">
           <div>
-            <p class="text-xs uppercase tracking-[0.2em] text-black/50">Drop-off &amp; pickup</p>
+            <p class="text-xs uppercase tracking-[0.2em] text-black/60">Drop-off &amp; pickup</p>
             <p class="mt-2">Drop-off <strong class="text-black">7:30 – 10:30 AM</strong>, Tuesday to Saturday. Pickup at <strong class="text-black">2 PM</strong>.</p>
             <HolidayClosures />
           </div>
           <div>
-            <p class="text-xs uppercase tracking-[0.2em] text-black/50">Starting prices</p>
+            <p class="text-xs uppercase tracking-[0.2em] text-black/60">Starting prices</p>
             <ul class="mt-2 space-y-1.5">
               {services.map((s) => (
                 <li class="flex justify-between gap-4">
@@ -54,18 +54,18 @@ const services = (await getCollection("services"))
                 </li>
               ))}
             </ul>
-            <p class="mt-2 text-xs text-black/50">Final price confirmed at drop-off, before we begin.</p>
+            <p class="mt-2 text-xs text-black/60">Final price confirmed at drop-off, before we begin.</p>
           </div>
           <div>
-            <p class="text-xs uppercase tracking-[0.2em] text-black/50">First visit</p>
-            <p class="mt-2">Bring vaccination records: rabies + DHPP for dogs, FVRCP for cats. <a class="underline underline-offset-4 hover:text-black" href="/first-visit">Everything else to know →</a></p>
+            <p class="text-xs uppercase tracking-[0.2em] text-black/60">First visit</p>
+            <p class="mt-2">Bring vaccination records: rabies + DHPP for dogs, FVRCP for cats. <a class="underline underline-offset-4 hover:text-black" href="/first-visit/">Everything else to know →</a></p>
           </div>
           <div>
-            <p class="text-xs uppercase tracking-[0.2em] text-black/50">Cancellations</p>
+            <p class="text-xs uppercase tracking-[0.2em] text-black/60">Cancellations</p>
             <p class="mt-2">Free up to 24 hours before. Inside 24 hours, a 50% fee.</p>
           </div>
           <div>
-            <p class="text-xs uppercase tracking-[0.2em] text-black/50">Rather talk to a person?</p>
+            <p class="text-xs uppercase tracking-[0.2em] text-black/60">Rather talk to a person?</p>
             <p class="mt-2">Call {SITE.founder.short} at <a class="underline underline-offset-4 hover:text-black" href={SITE.phoneHref}>{SITE.phone}</a>, Tue – Sat.</p>
           </div>
         </div>
@@ -112,7 +112,7 @@ const services = (await getCollection("services"))
             </p>
           </noscript>
         </div>
-        <p class="mt-4 text-xs text-black/50">
+        <p class="mt-4 text-xs text-black/60">
           You'll get an email the moment you book, a text reminder the day before, and a text when your pet is ready.
         </p>
       </div>

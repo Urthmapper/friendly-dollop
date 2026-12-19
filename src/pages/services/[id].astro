@@ -116,44 +116,44 @@ const breadcrumbSchema = {
 >
   <section class="border-b border-black/5">
     <div class="mx-auto max-w-7xl px-6 py-12 md:px-10 md:py-16">
-      <nav aria-label="Breadcrumb" class="text-xs uppercase tracking-[0.22em] text-black/55">
+      <nav aria-label="Breadcrumb" class="text-xs uppercase tracking-[0.22em] text-black/60">
         <a href="/" class="hover:underline">Home</a>
         <span class="mx-2">·</span>
-        <a href="/services" class="hover:underline">Services</a>
+        <a href="/services/" class="hover:underline">Services</a>
         <span class="mx-2">·</span>
         <span>{data.title}</span>
       </nav>
 
       <div class="mt-8 grid gap-12 md:grid-cols-12">
         <div class="md:col-span-8">
-          <p class="text-xs uppercase tracking-[0.22em] text-[var(--color-clay)]">For {speciesLabel}</p>
+          <p class="text-xs uppercase tracking-[0.22em] text-[var(--color-clay-deep)]">For {speciesLabel}</p>
           <h1 class="mt-3 font-display text-5xl md:text-6xl leading-[1.02]">{data.title}</h1>
           <p class="mt-5 max-w-xl text-lg text-black/75">{data.summary}</p>
 
           <dl class="mt-8 grid grid-cols-2 gap-6 text-sm sm:grid-cols-3">
             {data.priceFrom && (
               <div>
-                <dt class="text-black/50">From</dt>
+                <dt class="text-black/60">From</dt>
                 <dd class="mt-1 font-medium">${data.priceFrom}</dd>
               </div>
             )}
             {data.duration && (
               <div>
-                <dt class="text-black/50">Duration</dt>
+                <dt class="text-black/60">Duration</dt>
                 <dd class="mt-1 font-medium">{data.duration}</dd>
               </div>
             )}
             <div>
-              <dt class="text-black/50">For</dt>
+              <dt class="text-black/60">For</dt>
               <dd class="mt-1 font-medium">{speciesLabel}</dd>
             </div>
           </dl>
 
           <div class="mt-8 flex flex-wrap gap-3">
-            <a href="/book" class="rounded-full bg-[var(--color-ink)] px-5 py-3 text-sm text-[var(--color-cream)] hover:bg-black">
+            <a href="/book/" class="rounded-full bg-[var(--color-ink)] px-5 py-3 text-sm text-[var(--color-cream)] hover:bg-black">
               Book this service
             </a>
-            <a href="/contact" class="rounded-full border border-black/15 px-5 py-3 text-sm hover:border-black/40">
+            <a href="/contact/" class="rounded-full border border-black/15 px-5 py-3 text-sm hover:border-black/40">
               Ask a question
             </a>
           </div>
@@ -194,7 +194,7 @@ const breadcrumbSchema = {
                 />
               ) : (
                 <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--color-rose)] via-[var(--color-bone)] to-[var(--color-sage)]">
-                  <span class="font-display text-2xl text-black/40">{data.title}</span>
+                  <span class="font-display text-2xl text-black/60">{data.title}</span>
                 </div>
               )}
             </div>
@@ -207,13 +207,13 @@ const breadcrumbSchema = {
   {!data.addOn && (
     <section class="border-b border-black/5">
       <div class="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20">
-        <p class="text-xs uppercase tracking-[0.22em] text-black/55">How it goes</p>
+        <p class="text-xs uppercase tracking-[0.22em] text-black/60">How it goes</p>
         <h2 class="mt-4 font-display text-3xl md:text-4xl leading-[1.05]">From drop-off to home, calmly.</h2>
         <ol class="mt-12 grid gap-10 md:grid-cols-4 md:gap-6">
           {steps.map((step, i) => (
             <li>
               <div class="flex items-center gap-3">
-                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-cream)] font-display text-base text-[var(--color-clay)] ring-1 ring-black/15">
+                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-cream)] font-display text-base text-[var(--color-clay-deep)] ring-1 ring-black/15">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 {i < steps.length - 1 && (
@@ -246,7 +246,7 @@ const breadcrumbSchema = {
           </div>
         ))}
       </div>
-      {data.priceNote && <p class="mt-6 text-sm text-black/55">{data.priceNote}</p>}
+      {data.priceNote && <p class="mt-6 text-sm text-black/60">{data.priceNote}</p>}
     </Section>
   )}
 
@@ -260,7 +260,7 @@ const breadcrumbSchema = {
           </li>
         ))}
       </ul>
-      {data.priceNote && !data.priceTable && <p class="mt-6 text-sm text-black/55">{data.priceNote}</p>}
+      {data.priceNote && !data.priceTable && <p class="mt-6 text-sm text-black/60">{data.priceNote}</p>}
     </Section>
   )}
 
@@ -272,8 +272,8 @@ const breadcrumbSchema = {
 
   <Section eyebrow="From the studio" title={galleryTitle} accent="rose">
     <PhotoBand items={galleryPhotos} aspect="square" />
-    <p class="mt-6 text-sm text-black/55">
-      See more in the <a href="/gallery" class="underline underline-offset-4 hover:text-black">full gallery</a>.
+    <p class="mt-6 text-sm text-black/60">
+      See more in the <a href="/gallery/" class="underline underline-offset-4 hover:text-black">full gallery</a>.
     </p>
   </Section>
 
@@ -285,7 +285,7 @@ const breadcrumbSchema = {
             <details class="group">
               <summary class="flex cursor-pointer items-start justify-between gap-4 list-none">
                 <span class="font-display text-xl">{f.q}</span>
-                <span class="text-black/40 transition group-open:rotate-45">+</span>
+                <span class="text-black/60 transition group-open:rotate-45">+</span>
               </summary>
               <p class="mt-3 text-[15px] leading-relaxed text-black/75">{f.a}</p>
             </details>
@@ -305,7 +305,7 @@ const breadcrumbSchema = {
               <p class="mt-2 text-sm text-black/70">{r.data.summary}</p>
               {r.data.priceFrom && (
                 <p class="mt-3 text-sm">
-                  <span class="text-black/55">From</span>
+                  <span class="text-black/60">From</span>
                   <span class="ml-1 font-medium">${r.data.priceFrom}</span>
                 </p>
               )}
@@ -323,7 +323,7 @@ const breadcrumbSchema = {
         <p class="mt-4 max-w-md text-current/75">Live availability, instant confirmation, friendly reminders.</p>
       </div>
       <div class="flex flex-wrap gap-3 md:justify-end">
-        <a href="/book" class="rounded-full bg-[var(--color-cream)] px-5 py-3 text-sm text-[var(--color-ink)] hover:bg-white">Book now</a>
+        <a href="/book/" class="rounded-full bg-[var(--color-cream)] px-5 py-3 text-sm text-[var(--color-ink)] hover:bg-white">Book now</a>
         <a href={SITE.phoneHref} class="rounded-full border border-white/30 px-5 py-3 text-sm hover:border-white/70">Call {SITE.phone}</a>
       </div>
     </div>

@@ -73,10 +73,10 @@ const areaSchema = {
 >
   <section class="border-b border-black/5">
     <div class="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20">
-      <nav aria-label="Breadcrumb" class="text-xs uppercase tracking-[0.22em] text-black/55">
+      <nav aria-label="Breadcrumb" class="text-xs uppercase tracking-[0.22em] text-black/60">
         <a href="/" class="hover:underline">Home</a>
         <span class="mx-2">·</span>
-        <a href="/areas" class="hover:underline">Service Areas</a>
+        <a href="/areas/" class="hover:underline">Service Areas</a>
         <span class="mx-2">·</span>
         <span>{data.title}</span>
       </nav>
@@ -90,7 +90,7 @@ const areaSchema = {
           <p class="mt-6 max-w-xl text-lg text-black/75">{data.intro}</p>
 
           <div class="mt-8 flex flex-wrap gap-3">
-            <a href="/book" class="rounded-full bg-[var(--color-ink)] px-5 py-3 text-sm text-[var(--color-cream)] hover:bg-black">
+            <a href="/book/" class="rounded-full bg-[var(--color-ink)] px-5 py-3 text-sm text-[var(--color-cream)] hover:bg-black">
               Book an appointment
             </a>
             <a href={SITE.mapDirectionsGoogle} class="rounded-full border border-black/15 px-5 py-3 text-sm hover:border-black/40">
@@ -145,12 +145,12 @@ const areaSchema = {
       </div>
       <div class="md:col-span-5 space-y-6">
         <div>
-          <p class="text-xs uppercase tracking-[0.22em] text-black/55">Drive note</p>
+          <p class="text-xs uppercase tracking-[0.22em] text-black/60">Drive note</p>
           <p class="mt-2 text-[15px] leading-relaxed text-black/80">{data.driveNote}</p>
         </div>
         {data.landmarks.length > 0 && (
           <div>
-            <p class="text-xs uppercase tracking-[0.22em] text-black/55">Nearby</p>
+            <p class="text-xs uppercase tracking-[0.22em] text-black/60">Nearby</p>
             <ul class="mt-2 space-y-1 text-[15px] text-black/75">
               {data.landmarks.map((l) => (
                 <li class="flex gap-2"><span class="text-[var(--color-clay)]">·</span><span>{l}</span></li>
@@ -159,7 +159,7 @@ const areaSchema = {
           </div>
         )}
         <div>
-          <p class="text-xs uppercase tracking-[0.22em] text-black/55">Address</p>
+          <p class="text-xs uppercase tracking-[0.22em] text-black/60">Address</p>
           <p class="mt-2 text-[15px] text-black/80">
             {SITE.address.street}<br />
             {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}
@@ -175,7 +175,7 @@ const areaSchema = {
     </div>
     {data.neighborhoods.length > 0 && (
       <div class="mt-12">
-        <p class="text-xs uppercase tracking-[0.22em] text-black/55">Neighborhoods we see often</p>
+        <p class="text-xs uppercase tracking-[0.22em] text-black/60">Neighborhoods we see often</p>
         <ul class="mt-4 flex flex-wrap gap-2">
           {data.neighborhoods.map((n) => (
             <li class="rounded-full border border-black/15 bg-white px-3 py-1 text-sm">{n}</li>
@@ -187,8 +187,8 @@ const areaSchema = {
 
   <Section eyebrow="From the studio" title="Recent visitors." bg="sage" accent="sage">
     <PhotoBand items={bandPhotos} aspect="square" />
-    <p class="mt-6 text-sm text-black/55">
-      More in the <a href="/gallery" class="underline underline-offset-4 hover:text-black">gallery</a>.
+    <p class="mt-6 text-sm text-black/60">
+      More in the <a href="/gallery/" class="underline underline-offset-4 hover:text-black">gallery</a>.
     </p>
   </Section>
 
@@ -199,14 +199,14 @@ const areaSchema = {
           <a href={`/services/${s.id}/`} class="group flex h-full flex-col rounded-2xl border border-black/10 bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-md">
             <div class="flex items-start justify-between gap-4">
               <h3 class="font-display text-xl group-hover:underline">{s.data.title}</h3>
-              <span class="rounded-full border border-black/10 px-2 py-0.5 text-[11px] uppercase tracking-wider text-black/55">
+              <span class="rounded-full border border-black/10 px-2 py-0.5 text-[11px] uppercase tracking-wider text-black/60">
                 {s.data.species === "both" ? "all" : s.data.species}
               </span>
             </div>
             <p class="mt-3 flex-1 text-sm text-black/70">{s.data.summary}</p>
             {s.data.priceFrom && (
               <p class="mt-4 text-sm">
-                <span class="text-black/55">From</span>
+                <span class="text-black/60">From</span>
                 <span class="ml-1 font-medium">${s.data.priceFrom}</span>
               </p>
             )}
@@ -228,7 +228,7 @@ const areaSchema = {
         <p class="mt-4 max-w-md text-current/75">Live availability, instant confirmation, friendly reminders.</p>
       </div>
       <div class="flex flex-wrap gap-3 md:justify-end">
-        <a href="/book" class="rounded-full bg-[var(--color-cream)] px-5 py-3 text-sm text-[var(--color-ink)] hover:bg-white">Book now</a>
+        <a href="/book/" class="rounded-full bg-[var(--color-cream)] px-5 py-3 text-sm text-[var(--color-ink)] hover:bg-white">Book now</a>
         <a href={SITE.phoneHref} class="rounded-full border border-white/30 px-5 py-3 text-sm hover:border-white/70">Call {SITE.phone}</a>
       </div>
     </div>
