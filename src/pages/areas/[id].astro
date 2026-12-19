@@ -73,7 +73,7 @@ const areaSchema = {
 >
   <section class="border-b border-black/5">
     <div class="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20">
-      <nav aria-label="Breadcrumb" class="text-xs uppercase tracking-[0.22em] text-black/60">
+      <nav aria-label="Breadcrumb" class="text-sm font-semibold text-black/60">
         <a href="/" class="hover:underline">Home</a>
         <span class="mx-2">·</span>
         <a href="/areas/" class="hover:underline">Service Areas</a>
@@ -83,14 +83,14 @@ const areaSchema = {
 
       <div class="mt-8 grid gap-12 md:grid-cols-12">
         <div class="md:col-span-7">
-          <p class="text-xs uppercase tracking-[0.22em] text-[color-mix(in_oklab,var(--color-sage)_85%,var(--color-ink))]">
+          <p class="text-sm font-semibold text-[color-mix(in_oklab,var(--color-tub)_85%,var(--color-pacific))]">
             Serving {data.title}
           </p>
           <h1 class="mt-3 font-display text-5xl md:text-6xl leading-[1.02]">{data.headline}</h1>
           <p class="mt-6 max-w-xl text-lg text-black/75">{data.intro}</p>
 
           <div class="mt-8 flex flex-wrap gap-3">
-            <a href="/book/" class="rounded-full bg-[var(--color-ink)] px-5 py-3 text-sm text-[var(--color-cream)] hover:bg-black">
+            <a href="/book/" class="rounded-full bg-[var(--color-pacific)] px-5 py-3 text-sm text-[var(--color-suds)] hover:bg-black">
               Book an appointment
             </a>
             <a href={SITE.mapDirectionsGoogle} class="rounded-full border border-black/15 px-5 py-3 text-sm hover:border-black/40">
@@ -103,12 +103,12 @@ const areaSchema = {
           <div class="relative">
             <span
               aria-hidden="true"
-              class="absolute inset-0 -z-10 rounded-3xl bg-[var(--color-sage)] opacity-40 translate-x-3 translate-y-3 md:translate-x-4 md:translate-y-4"
+              class="absolute inset-0 -z-10 rounded-3xl bg-[var(--color-tub)] opacity-40 translate-x-3 translate-y-3 md:translate-x-4 md:translate-y-4"
             ></span>
             <svg
               aria-hidden="true"
               viewBox="0 0 64 64"
-              class="pointer-events-none absolute -top-7 -right-5 h-20 w-20 rotate-[18deg] text-[var(--color-sage)] opacity-65 md:h-24 md:w-24"
+              class="pointer-events-none absolute -top-7 -right-5 h-20 w-20 rotate-[18deg] text-[var(--color-tub)] opacity-65 md:h-24 md:w-24"
               fill="none"
               stroke="currentColor"
               stroke-width="1.4"
@@ -120,7 +120,7 @@ const areaSchema = {
               <ellipse cx="39" cy="14" rx="5" ry="7" />
               <ellipse cx="51" cy="26" rx="5" ry="7" />
             </svg>
-            <div class="relative aspect-[4/5] overflow-hidden rounded-3xl bg-[var(--color-bone)]">
+            <div class="relative aspect-[4/5] overflow-hidden rounded-3xl bg-[var(--color-tub)]">
               <Picture
                 src={hero.src}
                 formats={["avif", "webp"]}
@@ -145,21 +145,21 @@ const areaSchema = {
       </div>
       <div class="md:col-span-5 space-y-6">
         <div>
-          <p class="text-xs uppercase tracking-[0.22em] text-black/60">Drive note</p>
+          <p class="text-sm font-semibold text-black/60">Drive note</p>
           <p class="mt-2 text-[15px] leading-relaxed text-black/80">{data.driveNote}</p>
         </div>
         {data.landmarks.length > 0 && (
           <div>
-            <p class="text-xs uppercase tracking-[0.22em] text-black/60">Nearby</p>
+            <p class="text-sm font-semibold text-black/60">Nearby</p>
             <ul class="mt-2 space-y-1 text-[15px] text-black/75">
               {data.landmarks.map((l) => (
-                <li class="flex gap-2"><span class="text-[var(--color-clay)]">·</span><span>{l}</span></li>
+                <li class="flex gap-2"><span class="text-[var(--color-poodle)]">·</span><span>{l}</span></li>
               ))}
             </ul>
           </div>
         )}
         <div>
-          <p class="text-xs uppercase tracking-[0.22em] text-black/60">Address</p>
+          <p class="text-sm font-semibold text-black/60">Address</p>
           <p class="mt-2 text-[15px] text-black/80">
             {SITE.address.street}<br />
             {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}
@@ -175,7 +175,7 @@ const areaSchema = {
     </div>
     {data.neighborhoods.length > 0 && (
       <div class="mt-12">
-        <p class="text-xs uppercase tracking-[0.22em] text-black/60">Neighborhoods we see often</p>
+        <p class="text-sm font-semibold text-black/60">Neighborhoods we see often</p>
         <ul class="mt-4 flex flex-wrap gap-2">
           {data.neighborhoods.map((n) => (
             <li class="rounded-full border border-black/15 bg-white px-3 py-1 text-sm">{n}</li>
@@ -199,7 +199,7 @@ const areaSchema = {
           <a href={`/services/${s.id}/`} class="group flex h-full flex-col rounded-2xl border border-black/10 bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-md">
             <div class="flex items-start justify-between gap-4">
               <h3 class="font-display text-xl group-hover:underline">{s.data.title}</h3>
-              <span class="rounded-full border border-black/10 px-2 py-0.5 text-[11px] uppercase tracking-wider text-black/60">
+              <span class="rounded-full border border-black/10 px-2 py-0.5 text-sm font-semibold text-black/60">
                 {s.data.species === "both" ? "all" : s.data.species}
               </span>
             </div>
@@ -228,7 +228,7 @@ const areaSchema = {
         <p class="mt-4 max-w-md text-current/75">Live availability, instant confirmation, friendly reminders.</p>
       </div>
       <div class="flex flex-wrap gap-3 md:justify-end">
-        <a href="/book/" class="rounded-full bg-[var(--color-cream)] px-5 py-3 text-sm text-[var(--color-ink)] hover:bg-white">Book now</a>
+        <a href="/book/" class="rounded-full bg-[var(--color-suds)] px-5 py-3 text-sm text-[var(--color-pacific)] hover:bg-white">Book now</a>
         <a href={SITE.phoneHref} class="rounded-full border border-white/30 px-5 py-3 text-sm hover:border-white/70">Call {SITE.phone}</a>
       </div>
     </div>

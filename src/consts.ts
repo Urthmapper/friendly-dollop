@@ -83,14 +83,14 @@ export const SITE = {
 //   Nunito:            family: "Nunito",        googleSpec: "Nunito:wght@400;500;600;700"
 export const FONTS = {
   body: {
-    family: "DM Sans",
-    googleSpec: "DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700",
+    family: "Figtree",
+    googleSpec: "Figtree:wght@400;500;600;700",
     fallback: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
   },
   display: {
-    family: "Fraunces",
-    googleSpec: "Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600",
-    fallback: '"Cormorant Garamond", ui-serif, Georgia, "Times New Roman", serif',
+    family: "Young Serif",
+    googleSpec: "Young+Serif",
+    fallback: 'ui-serif, Georgia, "Times New Roman", serif',
   },
 } as const;
 
@@ -160,10 +160,12 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 export function formatClosure(start: string, end: string): string {
   const [, sm, sd] = start.split("-").map(Number);
   const [, em, ed] = end.split("-").map(Number);
-  if (start === end) return `${MONTHS[sm - 1]} ${sd}`;
+  // Non-breaking spaces keep each date range on one line.
+  const nb = "\u00a0";
+  if (start === end) return `${MONTHS[sm - 1]}${nb}${sd}`;
   return sm === em
-    ? `${MONTHS[sm - 1]} ${sd} – ${ed}`
-    : `${MONTHS[sm - 1]} ${sd} – ${MONTHS[em - 1]} ${ed}`;
+    ? `${MONTHS[sm - 1]}${nb}${sd}${nb}–${nb}${ed}`
+    : `${MONTHS[sm - 1]}${nb}${sd}${nb}–${nb}${MONTHS[em - 1]}${nb}${ed}`;
 }
 
 /** Closures that haven't ended yet, judged by today's date in Los Angeles. */

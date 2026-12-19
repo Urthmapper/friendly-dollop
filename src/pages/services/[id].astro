@@ -43,10 +43,10 @@ const related = all
 const speciesLabel = data.species === "dog" ? "Dogs" : data.species === "cat" ? "Cats" : "Cats & Dogs";
 
 const accentVar = data.species === "dog"
-  ? "var(--color-sage)"
+  ? "var(--color-tub)"
   : data.species === "cat"
-  ? "var(--color-rose)"
-  : "var(--color-clay)";
+  ? "var(--color-poodle)"
+  : "var(--color-poodle)";
 
 const steps = [
   { title: "Welcome", body: "Drop-off, gentle introduction, coat & skin check." },
@@ -116,7 +116,7 @@ const breadcrumbSchema = {
 >
   <section class="border-b border-black/5">
     <div class="mx-auto max-w-7xl px-6 py-12 md:px-10 md:py-16">
-      <nav aria-label="Breadcrumb" class="text-xs uppercase tracking-[0.22em] text-black/60">
+      <nav aria-label="Breadcrumb" class="text-sm font-semibold text-black/60">
         <a href="/" class="hover:underline">Home</a>
         <span class="mx-2">·</span>
         <a href="/services/" class="hover:underline">Services</a>
@@ -126,7 +126,7 @@ const breadcrumbSchema = {
 
       <div class="mt-8 grid gap-12 md:grid-cols-12">
         <div class="md:col-span-8">
-          <p class="text-xs uppercase tracking-[0.22em] text-[var(--color-clay-deep)]">For {speciesLabel}</p>
+          <p class="text-sm font-semibold text-[var(--color-raspberry)]">For {speciesLabel}</p>
           <h1 class="mt-3 font-display text-5xl md:text-6xl leading-[1.02]">{data.title}</h1>
           <p class="mt-5 max-w-xl text-lg text-black/75">{data.summary}</p>
 
@@ -150,7 +150,7 @@ const breadcrumbSchema = {
           </dl>
 
           <div class="mt-8 flex flex-wrap gap-3">
-            <a href="/book/" class="rounded-full bg-[var(--color-ink)] px-5 py-3 text-sm text-[var(--color-cream)] hover:bg-black">
+            <a href="/book/" class="rounded-full bg-[var(--color-pacific)] px-5 py-3 text-sm text-[var(--color-suds)] hover:bg-black">
               Book this service
             </a>
             <a href="/contact/" class="rounded-full border border-black/15 px-5 py-3 text-sm hover:border-black/40">
@@ -180,7 +180,7 @@ const breadcrumbSchema = {
               <ellipse cx="39" cy="14" rx="5" ry="7" />
               <ellipse cx="51" cy="26" rx="5" ry="7" />
             </svg>
-            <div class="relative aspect-[4/5] overflow-hidden rounded-3xl bg-[var(--color-bone)]">
+            <div class="relative aspect-[4/5] overflow-hidden rounded-3xl bg-[var(--color-tub)]">
               {cover ? (
                 <Picture
                   src={cover}
@@ -193,7 +193,7 @@ const breadcrumbSchema = {
                   class="h-full w-full object-cover"
                 />
               ) : (
-                <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--color-rose)] via-[var(--color-bone)] to-[var(--color-sage)]">
+                <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--color-poodle)] via-[var(--color-tub)] to-[var(--color-tub)]">
                   <span class="font-display text-2xl text-black/60">{data.title}</span>
                 </div>
               )}
@@ -207,13 +207,13 @@ const breadcrumbSchema = {
   {!data.addOn && (
     <section class="border-b border-black/5">
       <div class="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20">
-        <p class="text-xs uppercase tracking-[0.22em] text-black/60">How it goes</p>
+        <p class="text-sm font-semibold text-black/60">How it goes</p>
         <h2 class="mt-4 font-display text-3xl md:text-4xl leading-[1.05]">From drop-off to home, calmly.</h2>
         <ol class="mt-12 grid gap-10 md:grid-cols-4 md:gap-6">
           {steps.map((step, i) => (
             <li>
               <div class="flex items-center gap-3">
-                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-cream)] font-display text-base text-[var(--color-clay-deep)] ring-1 ring-black/15">
+                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-suds)] font-display text-base text-[var(--color-raspberry)] ring-1 ring-black/15">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 {i < steps.length - 1 && (
@@ -255,7 +255,7 @@ const breadcrumbSchema = {
       <ul class="grid gap-3 md:grid-cols-2">
         {data.includes.map((i) => (
           <li class="flex gap-3 rounded-2xl border border-black/10 bg-white p-4 text-[15px]">
-            <span class="text-[var(--color-clay)]">·</span>
+            <span class="text-[var(--color-poodle)]">·</span>
             <span>{i}</span>
           </li>
         ))}
@@ -323,7 +323,7 @@ const breadcrumbSchema = {
         <p class="mt-4 max-w-md text-current/75">Live availability, instant confirmation, friendly reminders.</p>
       </div>
       <div class="flex flex-wrap gap-3 md:justify-end">
-        <a href="/book/" class="rounded-full bg-[var(--color-cream)] px-5 py-3 text-sm text-[var(--color-ink)] hover:bg-white">Book now</a>
+        <a href="/book/" class="rounded-full bg-[var(--color-suds)] px-5 py-3 text-sm text-[var(--color-pacific)] hover:bg-white">Book now</a>
         <a href={SITE.phoneHref} class="rounded-full border border-white/30 px-5 py-3 text-sm hover:border-white/70">Call {SITE.phone}</a>
       </div>
     </div>

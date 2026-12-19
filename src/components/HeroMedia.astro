@@ -12,7 +12,7 @@ const captions = "captions" in HERO_MEDIA ? HERO_MEDIA.captions : [];
 const hasCaptions = kind === "video" && captions.length > 0;
 ---
 
-<div class="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-[var(--color-bone)]">
+<div class="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-[var(--color-tub)]">
   {kind === "image" && (
     <Picture
       src={studio}
@@ -59,14 +59,14 @@ const hasCaptions = kind === "video" && captions.length > 0;
         decoding="async"
       />
     ) : (
-      <div class="hidden h-full w-full items-center justify-center bg-gradient-to-br from-[var(--color-rose)] via-[var(--color-bone)] to-[var(--color-sage)] motion-reduce:flex">
+      <div class="hidden h-full w-full items-center justify-center bg-gradient-to-br from-[var(--color-poodle)] via-[var(--color-tub)] to-[var(--color-tub)] motion-reduce:flex">
         <span class="font-display text-2xl text-black/60">[ studio video ]</span>
       </div>
     )
   )}
 
   {kind === "placeholder" && (
-    <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--color-rose)] via-[var(--color-bone)] to-[var(--color-sage)]">
+    <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--color-poodle)] via-[var(--color-tub)] to-[var(--color-tub)]">
       <span class="font-display text-2xl text-black/60">[ studio photo ]</span>
     </div>
   )}
@@ -87,8 +87,8 @@ const hasCaptions = kind === "video" && captions.length > 0;
     margin: 0;
     padding: 0.5rem 0.875rem;
     border-radius: 9999px;
-    background: color-mix(in oklab, var(--color-ink) 72%, transparent);
-    color: var(--color-bone);
+    background: color-mix(in oklab, var(--color-pacific) 72%, transparent);
+    color: var(--color-tub);
     font-family: var(--font-sans);
     font-size: 0.875rem;
     line-height: 1.3;

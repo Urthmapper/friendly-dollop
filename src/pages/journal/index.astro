@@ -14,7 +14,7 @@ const posts = (await getCollection("journal"))
       {posts.map((p) => (
         <li>
           <a href={`/journal/${p.id}/`} class="grid items-start gap-6 py-8 md:grid-cols-12 group">
-            <p class="md:col-span-3 text-xs uppercase tracking-[0.2em] text-black/60">
+            <p class="md:col-span-3 text-sm font-semibold text-black/60">
               {p.data.pubDate.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}
             </p>
             <div class="md:col-span-9">
@@ -23,7 +23,7 @@ const posts = (await getCollection("journal"))
               {p.data.tags.length > 0 && (
                 <ul class="mt-3 flex flex-wrap gap-2">
                   {p.data.tags.map((t) => (
-                    <li class="rounded-full border border-black/10 px-2 py-0.5 text-[11px] uppercase tracking-wider text-black/60">{t}</li>
+                    <li class="rounded-full border border-black/10 px-2 py-0.5 text-sm font-semibold text-black/60">{t}</li>
                   ))}
                 </ul>
               )}
