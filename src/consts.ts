@@ -2,7 +2,7 @@ export const SITE = {
   name: "The Pet Affaire",
   tagline: "Gentle Grooming. Tail-Wagging Results.",
   description:
-    "Gentle, hand-finished grooming for cats and dogs in Santa Monica, California. One pet at a time, honest prices, and the same careful hands since 2004.",
+    "Gentle, hand-finished grooming for cats and dogs in Santa Monica, California. Honest prices, patient handling, and the same careful hands since 2004.",
   founded: 2004,
   founder: {
     name: "Rodney",

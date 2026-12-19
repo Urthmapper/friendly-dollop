@@ -19,7 +19,7 @@ seoTitle: "Cat & Dog Grooming in Santa Monica — The Pet Affaire"
 seoDescription: "Gentle, hand-finished cat and dog grooming on Lincoln Boulevard in Santa Monica. Sunset Park, Ocean Park, Pico, and beyond. Honest pricing, calm handling, real craft."
 ---
 
-The Pet Affaire has been on Lincoln Boulevard since 2004. Generations of clients — from Sunset Park families with first puppies to North-of-Montana cats who've been coming since they were kittens — keep finding their way back, and we keep doing the work the same way: one pet at a time, no all-day waits, no rushed hands.
+The Pet Affaire has been on Lincoln Boulevard since 2004. Generations of clients — from Sunset Park families with first puppies to North-of-Montana cats who've been coming since they were kittens — keep finding their way back, and we keep doing the work the same way: hand-finished, no rushed hands.
 
 Most of our clients live within a five-minute drive. We're on Lincoln Boulevard between Pico and Ocean Park, with street parking on Lincoln and the side streets, and easy access from anywhere in the 90402, 90403, 90404, or 90405 ZIPs.
 

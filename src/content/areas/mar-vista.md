@@ -21,4 +21,4 @@ seoDescription: "A five-minute drive west from Mar Vista brings cats and dogs to
 
 Mar Vista is a neighborhood of routines: the Sunday farmers market, the dog walk to Mar Vista Hill, the standing groom every six weeks. We're glad to be part of that routine for a lot of 90066 families.
 
-If you're new to the area and looking for a groomer who'll learn your dog or cat over time — coat, temperament, the cut you actually like — that's how we work. One pet at a time, hand-finished, and we remember.
+If you're new to the area and looking for a groomer who'll learn your dog or cat over time — coat, temperament, the cut you actually like — that's how we work. Hand-finished, and we remember.
