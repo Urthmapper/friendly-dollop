@@ -1,0 +1,55 @@
+---
+// Holiday closures, driven by SITE.closures in src/consts.ts.
+//   variant="banner"  slim strip across the top of every page
+//   variant="list"    small block for use under an hours list
+// Past closures are dropped at build time; the inline script also hides
+// them in the browser, so nothing stale shows between deploys.
+import { upcomingClosures } from "@/consts";
+
+interface Props {
+  variant?: "banner" | "list";
+}
+const { variant = "list" } = Astro.props;
+const closures = upcomingClosures();
+---
+
+{closures.length > 0 && variant === "banner" && (
+  <div data-closures class="bg-[var(--color-ink)] px-6 py-2.5 text-center text-sm text-[var(--color-cream)]" role="status">
+    <span class="font-medium">Holiday closures:</span>
+    {closures.map((c, i) => (
+      <span data-closure-end={c.end}>
+        {i > 0 && <span data-sep> · </span>}
+        closed {c.text}
+      </span>
+    ))}
+  </div>
+)}
+
+{closures.length > 0 && variant === "list" && (
+  <div data-closures class="mt-4 rounded-xl border border-black/10 bg-[var(--color-rose-tint)] px-4 py-3 text-sm text-black/75">
+    <p class="font-medium text-black">Holiday closures</p>
+    <ul class="mt-1 space-y-0.5">
+      {closures.map((c) => (
+        <li data-closure-end={c.end} class="flex justify-between gap-4">
+          <span>{c.label}</span><span>Closed {c.text}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
+
+<script is:inline>
+  (() => {
+    const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
+    document.querySelectorAll("[data-closures]").forEach((box) => {
+      const items = [...box.querySelectorAll("[data-closure-end]")];
+      const live = items.filter((el) => {
+        const keep = el.dataset.closureEnd >= today;
+        if (!keep) el.remove();
+        return keep;
+      });
+      if (live.length === 0) box.remove();
+      else live[0].querySelector("[data-sep]")?.remove();
+    });
+  })();
+</script>

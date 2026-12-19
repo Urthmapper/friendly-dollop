@@ -9,6 +9,15 @@ const services = defineCollection({
     summary: z.string(),
     priceFrom: z.number().optional(),
     priceNote: z.string().optional(),
+    // Optional itemised price list, shown on the service detail page.
+    priceTable: z
+      .array(
+        z.object({
+          label: z.string(),
+          rows: z.array(z.object({ item: z.string(), price: z.number() })),
+        }),
+      )
+      .optional(),
     duration: z.string().optional(),
     includes: z.array(z.string()).default([]),
     order: z.number().default(0),

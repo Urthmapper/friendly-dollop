@@ -16,7 +16,7 @@ includes:
   - "Indulgent, thorough brush-out"
 faq:
   - q: "How long will my dog be there?"
-    a: "Two to three hours, start to finish. Drop-off windows are 7:30 – 10:30 AM, pickup at 2 PM. Your dog is with a groomer the whole time — no all-day waits."
+    a: "Two to three hours, start to finish. Drop-off windows are 7:30 – 10:30 AM, pickup at 2 PM."
   - q: "Do you do specific breed cuts?"
     a: "Yes. Tell us the look you want (or send a reference photo at booking) and we'll work to it. Breed-standard cuts, teddy/puppy cuts, asymmetric pet cuts, and continental clips for poodles all welcome."
   - q: "What if my dog is matted?"

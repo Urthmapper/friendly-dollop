@@ -1,4 +1,5 @@
 ---
+import HolidayClosures from "@/components/HolidayClosures.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Section from "@/components/Section.astro";
 import { getCollection } from "astro:content";
@@ -40,7 +41,8 @@ const services = (await getCollection("services"))
         <div class="space-y-6 rounded-3xl border border-black/10 bg-white p-6 text-sm text-black/75 lg:sticky lg:top-24">
           <div>
             <p class="text-xs uppercase tracking-[0.2em] text-black/50">Drop-off &amp; pickup</p>
-            <p class="mt-2">Drop-off <strong class="text-black">7:30 – 10:30 AM</strong>, Tuesday to Saturday. Pickup at <strong class="text-black">2 PM</strong>. No kennel waits.</p>
+            <p class="mt-2">Drop-off <strong class="text-black">7:30 – 10:30 AM</strong>, Tuesday to Saturday. Pickup at <strong class="text-black">2 PM</strong>.</p>
+            <HolidayClosures />
           </div>
           <div>
             <p class="text-xs uppercase tracking-[0.2em] text-black/50">Starting prices</p>

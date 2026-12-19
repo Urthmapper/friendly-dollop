@@ -36,6 +36,12 @@ export const SITE = {
     { day: "Sat",    hours: "7:30 AM – 3:00 PM" },
   ],
   closedNote: "*Closed Sundays & Mondays",
+  // Holiday / vacation closures. Dates are inclusive, YYYY-MM-DD.
+  // Each one drops off the site by itself once its `end` date has passed.
+  closures: [
+    { label: "Christmas", start: "2026-12-25", end: "2026-12-28" },
+    { label: "New Year's", start: "2027-01-01", end: "2027-01-04" },
+  ],
   social: {
     instagram: "https://instagram.com/thepetaffaire",
     google: "https://www.google.com/search?q=The+Pet+Affaire+Santa+Monica",
@@ -146,3 +152,24 @@ export const BOOK_LINKS = [
   { label: "Book online", href: "/book" },
   { label: "New-client intake", href: "/intake" },
 ] as const;
+
+// ─── Holiday closures ─────────────────────────────────────────────────────
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "2026-12-25" + "2026-12-28" → "Dec 25 – 28" (or "Dec 30 – Jan 2"). */
+export function formatClosure(start: string, end: string): string {
+  const [, sm, sd] = start.split("-").map(Number);
+  const [, em, ed] = end.split("-").map(Number);
+  if (start === end) return `${MONTHS[sm - 1]} ${sd}`;
+  return sm === em
+    ? `${MONTHS[sm - 1]} ${sd} – ${ed}`
+    : `${MONTHS[sm - 1]} ${sd} – ${MONTHS[em - 1]} ${ed}`;
+}
+
+/** Closures that haven't ended yet, judged by today's date in Los Angeles. */
+export function upcomingClosures() {
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
+  return SITE.closures
+    .filter((c) => c.end >= today)
+    .map((c) => ({ ...c, text: formatClosure(c.start, c.end) }));
+}

@@ -1,19 +1,29 @@
 ---
 title: "Cat Grooming"
 species: "cat"
-summary: "A calm, low-stress experience for felines — gentle lion cut on request, careful mat removal, soothing bath if needed, nails, and ears."
-priceFrom: 35
-priceNote: "Final price varies with coat length, condition, and temperament — we'll always confirm before we begin."
+summary: "A calm, low-stress experience for felines — a soothing bath or a bath and haircut, with nails trimmed, ears cleaned, and anal glands expressed."
+priceFrom: 80
+priceNote: "Additional fees apply if there's matting or extra work involved — we'll always confirm before we begin."
+priceTable:
+  - label: "Short-haired cats"
+    rows:
+      - item: "Bath only"
+        price: 80
+      - item: "Bath and haircut"
+        price: 150
+  - label: "Long-haired cats"
+    rows:
+      - item: "Bath only"
+        price: 100
+      - item: "Bath and haircut"
+        price: 150
 duration: "60 – 120 minutes"
 order: 30
 featured: true
 includes:
-  - "Pre-groom assessment in a quiet, cat-only window"
-  - "Gentle lion cut when requested"
-  - "Careful mat removal"
-  - "Soothing bath only if needed"
-  - "Nail trimming"
-  - "Ear cleaning"
+  - "Anal glands expressed"
+  - "Nails trimmed"
+  - "Ears cleaned"
 faq:
   - q: "Do you sedate cats?"
     a: "No. Sedation is a vet decision, not a grooming one. We see one cat at a time in a quiet, dog-free window so most cats can be groomed without it. If your cat needs sedation, we'll refer you to a fear-free vet."
@@ -25,6 +35,6 @@ faq:
     a: "Long-haired cats every 6–8 weeks. Short-haired cats every 3–4 months for nails, ears, and a de-shed. Senior cats often benefit from more frequent, shorter visits."
 ---
 
-A calm, low-stress experience designed especially for felines. We offer a gentle lion cut when requested, careful mat removal, a soothing bath only if needed, nail trimming, and ear cleaning — all handled with patience and expertise.
+A calm, low-stress experience designed especially for felines. Choose a soothing bath on its own or a bath and haircut, including a gentle lion cut on request. Every cat visit includes anal glands expressed, nails trimmed, and ears cleaned — all handled with patience and expertise.
 
 Your cat leaves feeling lighter and more comfortable.
