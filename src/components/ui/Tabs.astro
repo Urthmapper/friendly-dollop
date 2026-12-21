@@ -1,0 +1,33 @@
+---
+interface Tab {
+  id: string;
+  label: string;
+}
+interface Props {
+  tabs: Tab[];
+  name: string;
+  class?: string;
+}
+const { tabs, name, class: cls = "" } = Astro.props;
+---
+<div class={cls} data-tabs={name}>
+  <div role="tablist" aria-label={name} class="flex flex-wrap gap-2">
+    {tabs.map((tab, i) => (
+      <button
+        type="button"
+        role="tab"
+        id={`${name}-tab-${tab.id}`}
+        aria-controls={`${name}-panel-${tab.id}`}
+        aria-selected={i === 0 ? "true" : "false"}
+        tabindex={i === 0 ? 0 : -1}
+        class="inline-flex min-h-11 items-center rounded-full border border-black/15 px-4 text-sm aria-selected:border-[var(--color-raspberry)] aria-selected:bg-[var(--color-raspberry)] aria-selected:text-white"
+        data-tab={tab.id}
+      >
+        {tab.label}
+      </button>
+    ))}
+  </div>
+  <div class="mt-8">
+    <slot />
+  </div>
+</div>

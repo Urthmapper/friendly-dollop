@@ -1,36 +1,62 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Section from "@/components/Section.astro";
+import Badge from "@/components/ui/Badge.astro";
+import Empty from "@/components/ui/Empty.astro";
+import Button from "@/components/ui/Button.astro";
 import { getCollection } from "astro:content";
 
 const posts = (await getCollection("journal"))
   .filter((p) => !p.data.draft)
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const pageSize = 2;
+const pages = Math.max(1, Math.ceil(posts.length / pageSize));
 ---
 
 <BaseLayout title="Journal" description="Notes, guides, and the occasional opinion from The Pet Affaire grooming studio.">
-  <Section eyebrow="Journal" title="Notes from the studio.">
-    <ul class="divide-y divide-black/10">
-      {posts.map((p) => (
-        <li>
-          <a href={`/journal/${p.id}/`} class="grid items-start gap-6 py-8 md:grid-cols-12 group">
-            <p class="md:col-span-3 text-xs uppercase tracking-[0.2em] text-black/60">
-              {p.data.pubDate.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}
-            </p>
-            <div class="md:col-span-9">
-              <h2 class="font-display text-3xl leading-tight group-hover:underline">{p.data.title}</h2>
-              <p class="mt-2 max-w-2xl text-[15px] text-black/70">{p.data.description}</p>
-              {p.data.tags.length > 0 && (
-                <ul class="mt-3 flex flex-wrap gap-2">
-                  {p.data.tags.map((t) => (
-                    <li class="rounded-full border border-black/10 px-2 py-0.5 text-[11px] uppercase tracking-wider text-black/60">{t}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </a>
-        </li>
-      ))}
-    </ul>
+  <Section eyebrow="Journal" title="Notes from the studio." heading="h1">
+    {posts.length === 0 ? (
+      <Empty title="No notes yet." body="Studio notes will land here when the next one is ready.">
+        <Button href="/">Back home</Button>
+      </Empty>
+    ) : (
+      <div data-journal-pager data-page-size={pageSize}>
+        <ul class="divide-y divide-black/10">
+          {posts.map((p) => (
+            <li data-journal-item>
+              <a href={`/journal/${p.id}/`} class="grid items-start gap-6 py-8 md:grid-cols-12 group">
+                <p class="md:col-span-3 text-sm font-semibold text-black/60">
+                  {p.data.pubDate.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}
+                </p>
+                <div class="md:col-span-9">
+                  <h2 class="font-display text-3xl leading-tight group-hover:underline">{p.data.title}</h2>
+                  <p class="mt-2 max-w-2xl text-[15px] text-black/70">{p.data.description}</p>
+                  {p.data.tags.length > 0 && (
+                    <ul class="mt-3 flex flex-wrap gap-2">
+                      {p.data.tags.map((t) => (
+                        <li><Badge>{t}</Badge></li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+        {pages > 1 && (
+          <nav aria-label="Pagination" class="mt-10 flex items-center justify-center gap-2">
+            {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
+              <a
+                href={`/journal/?page=${n}`}
+                data-page-link={n}
+                class="inline-flex h-11 w-11 items-center justify-center rounded-full text-sm hover:bg-white"
+              >
+                {n}
+              </a>
+            ))}
+          </nav>
+        )}
+      </div>
+    )}
   </Section>
 </BaseLayout>

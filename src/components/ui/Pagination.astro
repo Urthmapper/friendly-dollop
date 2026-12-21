@@ -1,0 +1,36 @@
+---
+interface Props {
+  page: number;
+  pages: number;
+  hrefFor: (page: number) => string;
+  class?: string;
+}
+const { page, pages, hrefFor, class: cls = "" } = Astro.props;
+---
+{pages > 1 && (
+  <nav aria-label="Pagination" class={`flex items-center justify-center gap-2 ${cls}`}>
+    {page > 1 ? (
+      <a class="inline-flex min-h-11 items-center rounded-full border border-black/15 px-4 text-sm hover:border-black/40" href={hrefFor(page - 1)}>Previous</a>
+    ) : (
+      <span class="inline-flex min-h-11 items-center rounded-full border border-black/10 px-4 text-sm text-black/40">Previous</span>
+    )}
+    <ol class="flex items-center gap-1">
+      {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
+        <li>
+          <a
+            href={hrefFor(n)}
+            aria-current={n === page ? "page" : undefined}
+            class={`inline-flex h-11 w-11 items-center justify-center rounded-full text-sm ${n === page ? "bg-[var(--color-raspberry)] text-white" : "hover:bg-white"}`}
+          >
+            {n}
+          </a>
+        </li>
+      ))}
+    </ol>
+    {page < pages ? (
+      <a class="inline-flex min-h-11 items-center rounded-full border border-black/15 px-4 text-sm hover:border-black/40" href={hrefFor(page + 1)}>Next</a>
+    ) : (
+      <span class="inline-flex min-h-11 items-center rounded-full border border-black/10 px-4 text-sm text-black/40">Next</span>
+    )}
+  </nav>
+)}

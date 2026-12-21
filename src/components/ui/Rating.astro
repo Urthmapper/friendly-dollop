@@ -1,0 +1,12 @@
+---
+interface Props {
+  value: number;
+  max?: number;
+  class?: string;
+}
+const { value, max = 5, class: cls = "" } = Astro.props;
+const filled = Math.max(0, Math.min(max, Math.round(value)));
+---
+<span class={`tracking-widest text-[var(--color-poodle)] ${cls}`} aria-label={`${value} out of ${max}`}>
+  {"★".repeat(filled)}{"☆".repeat(max - filled)}
+</span>

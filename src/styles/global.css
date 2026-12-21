@@ -6,28 +6,25 @@
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: ui-serif, Georgia, "Times New Roman", serif;
 
-  --color-cream: #f7f3ec;
-  --color-bone: #ece5d8;
-  --color-ink: #1c1a17;
-  --color-mist: #d8d3c7;
-  --color-clay: #b48a6c;
-  /* Darker accents for small text: 4.5:1 or better on every section background. */
-  --color-clay-deep: #80593a;
-  --color-sage-deep: #4f6150;
-  --color-rose-deep: #8a4f45;
-  --color-rose: #e8c7c0;
-  --color-sage: #93a392;
-  --color-ocean: #6a8aa3;
+  /* Bright grooming-room color: sky paper, pool aqua, lemon, poodle pink.
+     Text stays Pacific or Raspberry so it still clears the light grounds. */
+  --color-suds: #f4fbff;      /* page */
+  --color-tub: #9eefe4;       /* aqua sections */
+  --color-pacific: #17324a;   /* text and dark surfaces */
+  --color-poodle: #ff3d84;    /* stars, dots, the appointment-card tack */
+  --color-raspberry: #9d174d; /* buttons and accent text */
+  --color-teal: #0c6a64;      /* second accent text */
+  --color-butter: #ffd23f;    /* notices and the appointment card */
+  --color-blush: #ffc4dc;     /* pink sections and the home hero */
+  --color-lemon: #ffe56a;     /* sage sections */
 
-  /* Low-saturation tints for warm section backgrounds. Mixed against cream
-     so they stay editorial — not candy. */
-  --color-rose-tint: color-mix(in oklab, var(--color-rose) 32%, var(--color-cream));
-  --color-sage-tint: color-mix(in oklab, var(--color-sage) 22%, var(--color-cream));
+  /* Every text-black / border-black utility resolves to Pacific, not pure black. */
+  --color-black: #17324a;
 }
 
 html {
-  background-color: var(--color-cream);
-  color: var(--color-ink);
+  background-color: var(--color-suds);
+  color: var(--color-pacific);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   /* 17px at default settings, but still scales with the reader's own browser text size. */
@@ -38,22 +35,23 @@ html {
 
 body {
   font-family: var(--font-sans);
-  font-feature-settings: "ss01", "cv11";
   line-height: 1.55;
 }
 
 ::selection {
-  background: var(--color-ink);
-  color: var(--color-cream);
+  background: var(--color-butter);
+  color: var(--color-pacific);
 }
 
 .font-display {
   font-family: var(--font-display);
   letter-spacing: -0.02em;
+  font-weight: 400; /* Caprasimo has one weight; never fake a bold */
+  line-height: 1.15;
 }
 
 .hairline {
-  border-top: 1px solid color-mix(in oklab, var(--color-ink) 12%, transparent);
+  border-top: 1px solid color-mix(in oklab, var(--color-pacific) 12%, transparent);
 }
 
 a {
@@ -62,15 +60,72 @@ a {
 
 /* One clear keyboard focus ring everywhere, including form fields. */
 :focus-visible {
-  outline: 2px solid var(--color-ink);
+  outline: 2px solid var(--color-raspberry);
   outline-offset: 2px;
   /* Light halo so the ring also shows on dark backgrounds. */
-  box-shadow: 0 0 0 5px var(--color-cream);
+  box-shadow: 0 0 0 5px var(--color-suds);
 }
 
 a,
 button {
-  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.ui-input,
+.ui-select,
+.ui-textarea {
+  margin-top: 0.25rem;
+  width: 100%;
+  min-height: 2.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--color-pacific) 15%, transparent);
+  background: white;
+  padding: 0.5rem 0.75rem;
+  color: var(--color-pacific);
+}
+
+.ui-textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.ui-input::placeholder,
+.ui-textarea::placeholder {
+  color: color-mix(in oklab, var(--color-pacific) 40%, transparent);
+}
+
+.ui-label {
+  display: block;
+  font-size: 0.875rem;
+}
+
+.ui-hint {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: color-mix(in oklab, var(--color-pacific) 60%, transparent);
+}
+
+.ui-error {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--color-raspberry);
+}
+
+[data-stepper] [data-step][hidden] {
+  display: none;
+}
+
+html:not(.js) [data-stepper-nav],
+html:not(.js) [data-progress-wrap],
+html:not(.js) [data-step-back],
+html:not(.js) [data-step-next] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-carousel-track {
+    scroll-behavior: auto;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -82,4 +137,9 @@ button {
   @keyframes reveal {
     to { opacity: 1; transform: none; }
   }
+}
+
+/* Hero appointment card: a hard, printed-card shadow rather than a soft grey blur. */
+.appointment-card {
+  box-shadow: 6px 7px 0 var(--color-poodle);
 }

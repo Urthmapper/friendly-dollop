@@ -1,0 +1,24 @@
+---
+interface Option {
+  value: string;
+  label: string;
+}
+interface Props {
+  name: string;
+  legend: string;
+  options: Option[];
+  required?: boolean;
+}
+const { name, legend, options, required = false } = Astro.props;
+---
+<fieldset>
+  <legend class="text-sm">{legend}{required ? " *" : ""}</legend>
+  <div class="mt-2 grid gap-2">
+    {options.map((option) => (
+      <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-black/15 bg-white px-3 py-2 hover:border-black/40 has-[:checked]:border-black has-[:checked]:bg-[var(--color-tub)]">
+        <input type="radio" name={name} value={option.value} required={required} />
+        <span class="text-sm">{option.label}</span>
+      </label>
+    ))}
+  </div>
+</fieldset>

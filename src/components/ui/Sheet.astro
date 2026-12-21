@@ -1,0 +1,26 @@
+---
+interface Props {
+  id: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+---
+<div id={id} class="fixed inset-0 z-50 hidden" data-sheet hidden>
+  <button type="button" class="absolute inset-0 bg-[var(--color-pacific)]/40" aria-label="Close menu" data-sheet-close></button>
+  <div
+    class="absolute inset-y-0 right-0 flex w-[min(22rem,100%)] flex-col bg-[var(--color-suds)] shadow-xl"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby={`${id}-title`}
+  >
+    <div class="flex items-center justify-between border-b border-black/10 px-5 py-4">
+      <p id={`${id}-title`} class="font-display text-xl">{title}</p>
+      <button type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/15" data-sheet-close aria-label="Close menu">
+        ×
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto px-5 py-4">
+      <slot />
+    </div>
+  </div>
+</div>

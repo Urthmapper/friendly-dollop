@@ -8,8 +8,8 @@ import { galleryItems } from "@/data/gallery";
 import studio from "@/assets/hero/studio.jpg";
 
 // Portraits are picked up automatically from src/assets/people/:
-//   rod.{jpg,jpeg,png,webp}    → Rod's portrait (falls back to a studio shot)
-//   frank.{jpg,jpeg,png,webp}  → Frank's photo (section renders without one)
+//   rod.{jpg,jpeg,png,webp} Rod's portrait (falls back to a studio shot)
+//   frank.{jpg,jpeg,png,webp} Frank's photo (section renders without one)
 const people = import.meta.glob<ImageMetadata>("/src/assets/people/*.{jpg,jpeg,png,webp}", {
   eager: true,
   import: "default",
@@ -25,7 +25,7 @@ const rodPhoto = rodPortrait ?? studio;
   title={`${SITE.founder.short} & the Studio`}
   description={`The Pet Affaire is a one-groomer studio on Lincoln Boulevard, opened by ${SITE.founder.name} and ${SITE.cofounder.name} in ${SITE.founded}. Gentle handling, hand-finished cuts, honest prices.`}
 >
-  <Section eyebrow={`Santa Monica · Since ${SITE.founded}`} title={`${SITE.founder.short} and the studio.`}>
+  <Section eyebrow={`Santa Monica · Since ${SITE.founded}`} title={`${SITE.founder.short} and the studio.`} heading="h1">
     <div class="grid gap-12 md:grid-cols-12">
       <div class="md:col-span-7 space-y-5 text-[17px] leading-relaxed text-black/80">
         <p class="font-display text-2xl text-black/85 md:text-3xl leading-snug">
@@ -59,9 +59,9 @@ const rodPhoto = rodPortrait ?? studio;
         <div class="relative">
           <span
             aria-hidden="true"
-            class="absolute inset-0 -z-10 rounded-3xl bg-[var(--color-rose)] opacity-45 translate-x-3 translate-y-3 md:translate-x-4 md:translate-y-4"
+            class="absolute inset-0 -z-10 rounded-3xl bg-[var(--color-poodle)] opacity-45 translate-x-3 translate-y-3 md:translate-x-4 md:translate-y-4"
           ></span>
-          <div class="relative aspect-[4/5] overflow-hidden rounded-3xl bg-[var(--color-bone)]">
+          <div class="relative aspect-[4/5] overflow-hidden rounded-3xl bg-[var(--color-tub)]">
             <Picture
               src={rodPhoto}
               formats={["avif", "webp"]}
@@ -73,7 +73,7 @@ const rodPhoto = rodPortrait ?? studio;
               class="h-full w-full object-cover"
             />
           </div>
-          <p class="mt-3 text-xs uppercase tracking-[0.2em] text-black/60">
+          <p class="mt-3 text-sm font-semibold text-black/60">
             {rodPortrait ? `${SITE.founder.name} · ${SITE.founder.role}` : "At the table"}
           </p>
         </div>
@@ -85,7 +85,7 @@ const rodPhoto = rodPortrait ?? studio;
     <div class="grid gap-10 md:grid-cols-12">
       {frankPhoto && (
         <div class="md:col-span-4">
-          <div class="aspect-[4/5] overflow-hidden rounded-3xl bg-[var(--color-mist)]">
+          <div class="aspect-[4/5] overflow-hidden rounded-3xl bg-[var(--color-tub)]">
             <Picture
               src={frankPhoto}
               formats={["avif", "webp"]}
@@ -140,7 +140,7 @@ const rodPhoto = rodPortrait ?? studio;
         Tell us about allergies at booking and we'll work around them.
       </p>
       <div class="md:col-span-5">
-        <div class="aspect-[5/4] overflow-hidden rounded-3xl bg-[var(--color-bone)]">
+        <div class="aspect-[5/4] overflow-hidden rounded-3xl bg-[var(--color-tub)]">
           <Picture
             src={galleryItems.meetGreet.src}
             formats={["avif", "webp"]}
@@ -164,7 +164,7 @@ const rodPhoto = rodPortrait ?? studio;
       </div>
       <div class="flex flex-wrap gap-3 md:justify-end">
         <a href="/first-visit/" class="rounded-full border border-white/30 px-5 py-3 text-sm hover:border-white/70">Your first visit</a>
-        <a href="/book/" class="rounded-full bg-[var(--color-cream)] px-5 py-3 text-sm text-[var(--color-ink)] hover:bg-white">Book online</a>
+        <a href="/book/" class="rounded-full bg-[var(--color-suds)] px-5 py-3 text-sm text-[var(--color-pacific)] hover:bg-white">Book online</a>
       </div>
     </div>
   </Section>

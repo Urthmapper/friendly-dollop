@@ -1,0 +1,26 @@
+---
+interface Step {
+  id: string;
+  label: string;
+}
+interface Props {
+  steps: Step[];
+  class?: string;
+}
+const { steps, class: cls = "" } = Astro.props;
+---
+<ol class={`grid gap-3 sm:grid-cols-4 ${cls}`} data-stepper-nav>
+  {steps.map((step, i) => (
+    <li>
+      <button
+        type="button"
+        class="flex w-full items-center gap-3 rounded-2xl border border-black/10 bg-white px-3 py-3 text-left text-sm"
+        data-step-jump={step.id}
+        aria-current={i === 0 ? "step" : undefined}
+      >
+        <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-tub)] font-semibold">{i + 1}</span>
+        <span>{step.label}</span>
+      </button>
+    </li>
+  ))}
+</ol>

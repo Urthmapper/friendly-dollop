@@ -4,6 +4,7 @@ interface Props {
   eyebrow?: string;
   title?: string;
   intro?: string;
+  heading?: "h1" | "h2";
   bg?: "cream" | "bone" | "ink" | "rose" | "sage";
   accent?: "clay" | "sage" | "rose" | "muted";
   class?: string;
@@ -13,29 +14,31 @@ const {
   eyebrow,
   title,
   intro,
+  heading = "h2",
   bg = "cream",
   accent = "muted",
   class: cls = "",
 } = Astro.props;
+const Heading = heading;
 
 const bgClass =
   bg === "ink"
-    ? "bg-[var(--color-ink)] text-[var(--color-cream)]"
+    ? "bg-[var(--color-pacific)] text-[var(--color-suds)]"
     : bg === "bone"
-    ? "bg-[var(--color-bone)]"
+    ? "bg-[var(--color-tub)]"
     : bg === "rose"
-    ? "bg-[var(--color-rose-tint)]"
+    ? "bg-[var(--color-blush)]"
     : bg === "sage"
-    ? "bg-[var(--color-sage-tint)]"
+    ? "bg-[var(--color-lemon)]"
     : "";
 
 const accentClass =
   accent === "clay"
-    ? "text-[var(--color-clay-deep)]"
+    ? "text-[var(--color-raspberry)]"
     : accent === "sage"
-    ? "text-[var(--color-sage-deep)]"
+    ? "text-[var(--color-teal)]"
     : accent === "rose"
-    ? "text-[var(--color-rose-deep)]"
+    ? "text-[var(--color-raspberry)]"
     : "text-current/60";
 ---
 <section id={id} class={`py-20 md:py-28 ${bgClass} ${cls}`}>
@@ -43,10 +46,10 @@ const accentClass =
     {(eyebrow || title || intro) && (
       <header class="mb-12 max-w-3xl">
         {eyebrow && (
-          <p class={`text-xs uppercase tracking-[0.22em] ${accentClass}`}>{eyebrow}</p>
+          <p class={`text-sm font-semibold ${accentClass}`}>{eyebrow}</p>
         )}
         {title && (
-          <h2 class="mt-4 font-display text-3xl md:text-5xl leading-[1.05]">{title}</h2>
+          <Heading class="mt-4 font-display text-3xl md:text-5xl leading-[1.05]">{title}</Heading>
         )}
         {intro && <p class="mt-5 text-base md:text-lg text-current/75">{intro}</p>}
       </header>

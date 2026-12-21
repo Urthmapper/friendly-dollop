@@ -18,7 +18,7 @@ const aspectClass =
 ---
 <ul class={`grid gap-3 md:gap-4 ${items.length === 4 ? "grid-cols-2 md:grid-cols-4" : "grid-cols-3"}`}>
   {items.map((p) => (
-    <li class="overflow-hidden rounded-2xl bg-[var(--color-bone)]">
+    <li class="overflow-hidden rounded-2xl bg-[var(--color-tub)]">
       <figure class={`group relative ${aspectClass}`}>
         <Picture
           src={p.src}
@@ -30,7 +30,7 @@ const aspectClass =
           decoding="async"
           class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
         />
-        <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-3 text-[11px] uppercase tracking-wider text-white opacity-0 transition group-hover:opacity-100">
+        <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-3 text-sm font-semibold text-white opacity-0 transition group-hover:opacity-100">
           {p.caption}
         </figcaption>
       </figure>

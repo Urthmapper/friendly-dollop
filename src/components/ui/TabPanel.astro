@@ -1,0 +1,17 @@
+---
+interface Props {
+  name: string;
+  id: string;
+  selected?: boolean;
+}
+const { name, id, selected = false } = Astro.props;
+---
+<div
+  role="tabpanel"
+  id={`${name}-panel-${id}`}
+  aria-labelledby={`${name}-tab-${id}`}
+  hidden={!selected}
+  data-tab-panel={id}
+>
+  <slot />
+</div>

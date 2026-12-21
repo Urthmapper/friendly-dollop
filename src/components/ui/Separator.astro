@@ -1,0 +1,7 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: cls = "" } = Astro.props;
+---
+<hr class={`border-0 border-t border-black/10 ${cls}`} />

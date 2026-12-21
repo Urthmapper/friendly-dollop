@@ -1,0 +1,19 @@
+---
+interface Props {
+  name: string;
+  class?: string;
+}
+const { name, class: cls = "" } = Astro.props;
+const initials = name
+  .split(/\s+/)
+  .filter(Boolean)
+  .slice(0, 2)
+  .map((part) => part[0]?.toUpperCase() ?? "")
+  .join("");
+---
+<span
+  class={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-tub)] text-xs font-semibold text-[var(--color-pacific)] ${cls}`}
+  aria-hidden="true"
+>
+  {initials}
+</span>

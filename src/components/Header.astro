@@ -1,11 +1,13 @@
 ---
 import { NAV, SITE } from "@/consts";
+import Button from "@/components/ui/Button.astro";
+import Sheet from "@/components/ui/Sheet.astro";
 const path = Astro.url.pathname;
 ---
 
-<header class="sticky top-0 z-40 bg-[var(--color-cream)]/85 backdrop-blur supports-[backdrop-filter]:bg-[var(--color-cream)]/70 border-b border-black/5">
+<header class="sticky top-0 z-40 bg-[var(--color-suds)]/85 backdrop-blur supports-[backdrop-filter]:bg-[var(--color-suds)]/70 border-b border-black/5">
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4 md:px-10">
-    <a href="/" class="font-display text-xl md:text-2xl tracking-tight" aria-label={`${SITE.name} home`}>
+    <a href="/" class="font-display text-xl text-[var(--color-raspberry)] md:text-2xl tracking-tight" aria-label={`${SITE.name} home`}>
       The Pet Affaire
     </a>
 
@@ -29,12 +31,7 @@ const path = Astro.url.pathname;
     </nav>
 
     <div class="flex items-center gap-3">
-      <a
-        href="/book/"
-        class="inline-flex min-h-11 items-center rounded-full bg-[var(--color-ink)] px-5 py-2 text-sm text-[var(--color-cream)] hover:bg-black"
-      >
-        Book
-      </a>
+      <Button href="/book/">Book</Button>
       <button
         type="button"
         class="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/15"
@@ -42,6 +39,7 @@ const path = Astro.url.pathname;
         aria-controls="mobile-nav"
         aria-expanded="false"
         data-menu-toggle
+        data-sheet-open="mobile-nav"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
           <path d="M3 6h18M3 12h18M3 18h18" />
@@ -49,43 +47,19 @@ const path = Astro.url.pathname;
       </button>
     </div>
   </div>
+</header>
 
-  <nav
-    id="mobile-nav"
-    aria-label="Mobile"
-    class="md:hidden hidden border-t border-black/5 bg-[var(--color-cream)]"
-    data-menu-panel
-  >
-    <ul class="flex flex-col px-6 py-4">
+<Sheet id="mobile-nav" title="Menu">
+  <nav aria-label="Mobile">
+    <ul class="flex flex-col">
       {NAV.map((item) => (
         <li>
           <a class="block py-3 text-base" href={item.href}>{item.label}</a>
         </li>
       ))}
-      <li class="mt-2">
-        <a class="inline-flex w-full justify-center rounded-full bg-[var(--color-ink)] px-4 py-3 text-sm text-[var(--color-cream)]" href="/book/">
-          Book an appointment
-        </a>
+      <li class="mt-4">
+        <Button href="/book/" class="w-full">Book an appointment</Button>
       </li>
     </ul>
   </nav>
-</header>
-
-<script>
-  const btn = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
-  const panel = document.querySelector<HTMLElement>("[data-menu-panel]");
-  if (btn && panel) {
-    const setOpen = (open: boolean) => {
-      panel.classList.toggle("hidden", !open);
-      btn.setAttribute("aria-expanded", String(open));
-      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    };
-    btn.addEventListener("click", () => setOpen(panel.classList.contains("hidden")));
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !panel.classList.contains("hidden")) {
-        setOpen(false);
-        btn.focus();
-      }
-    });
-  }
-</script>
+</Sheet>

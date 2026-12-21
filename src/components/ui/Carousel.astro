@@ -1,0 +1,20 @@
+---
+interface Props {
+  label: string;
+  class?: string;
+}
+const { label, class: cls = "" } = Astro.props;
+---
+<div class={`relative ${cls}`} data-carousel>
+  <div class="ui-carousel-track flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2" data-carousel-track tabindex="0" aria-label={label}>
+    <slot />
+  </div>
+  <div class="mt-4 flex gap-2">
+    <button type="button" class="inline-flex min-h-11 items-center rounded-full border border-black/15 px-4 text-sm hover:border-black/40" data-carousel-prev>
+      Previous photo
+    </button>
+    <button type="button" class="inline-flex min-h-11 items-center rounded-full border border-black/15 px-4 text-sm hover:border-black/40" data-carousel-next>
+      Next photo
+    </button>
+  </div>
+</div>

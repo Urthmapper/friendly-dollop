@@ -1,6 +1,10 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Section from "@/components/Section.astro";
+import Accordion from "@/components/ui/Accordion.astro";
+import Timeline from "@/components/ui/Timeline.astro";
+import Card from "@/components/ui/Card.astro";
+import Button from "@/components/ui/Button.astro";
 import { getCollection } from "astro:content";
 import { SITE } from "@/consts";
 
@@ -39,40 +43,33 @@ const faqSchema = {
   title="Your First Visit"
   description="What to expect at The Pet Affaire: drop-off and pickup times, what to bring, how pricing works, and how we handle anxious pets. Everything a new client needs before booking."
 >
-  <Section eyebrow="New here?" title="Your first visit, start to finish.">
+  <Section eyebrow="New here?" title="Your first visit, start to finish." heading="h1">
     <p class="-mt-6 mb-10 max-w-2xl text-lg text-black/75">
       If you're new to grooming, new to the neighborhood, or new to us, this page has everything.
       Five minutes of reading, no surprises on the day.
     </p>
-    <ol class="grid gap-10 md:grid-cols-4 md:gap-6">
-      {steps.map((step, i) => (
-        <li>
-          <div class="flex items-center gap-3">
-            <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-cream)] font-display text-base text-[var(--color-clay-deep)] ring-1 ring-black/15">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            {i < steps.length - 1 && <span aria-hidden="true" class="hidden h-px flex-1 bg-black/15 md:block"></span>}
-          </div>
-          <h3 class="mt-5 font-display text-xl">{step.title}</h3>
-          <p class="mt-2 text-[15px] leading-relaxed text-black/70">{step.body}</p>
-        </li>
-      ))}
-    </ol>
+    <Timeline items={steps} class="max-w-2xl" />
   </Section>
 
   <Section eyebrow="What to bring" title="Three things." bg="bone">
     <ul class="grid gap-6 md:grid-cols-3 text-[15px] leading-relaxed text-black/75">
-      <li class="rounded-2xl border border-black/10 bg-white p-6">
-        <p class="text-xs uppercase tracking-[0.22em] text-[var(--color-clay-deep)]">Vaccination records</p>
-        <p class="mt-3">Dogs: rabies and DHPP. Cats: FVRCP. A photo on your phone is fine. First visit only, then we keep it on file.</p>
+      <li>
+        <Card>
+          <p class="text-sm font-semibold text-[var(--color-raspberry)]">Vaccination records</p>
+          <p class="mt-3">Dogs: rabies and DHPP. Cats: FVRCP. A photo on your phone is fine. First visit only, then we keep it on file.</p>
+        </Card>
       </li>
-      <li class="rounded-2xl border border-black/10 bg-white p-6">
-        <p class="text-xs uppercase tracking-[0.22em] text-[var(--color-clay-deep)]">A reference photo</p>
-        <p class="mt-3">If you have a look in mind, show us. "Like last time but shorter" works too. If you don't know, {SITE.founder.short} will suggest something that suits the coat.</p>
+      <li>
+        <Card>
+          <p class="text-sm font-semibold text-[var(--color-raspberry)]">A reference photo</p>
+          <p class="mt-3">If you have a look in mind, show us. "Like last time but shorter" works too. If you don't know, {SITE.founder.short} will suggest something that suits the coat.</p>
+        </Card>
       </li>
-      <li class="rounded-2xl border border-black/10 bg-white p-6">
-        <p class="text-xs uppercase tracking-[0.22em] text-[var(--color-clay-deep)]">The honest version</p>
-        <p class="mt-3">Nervous around clippers? Hates the dryer? Bit someone once? Tell us. It changes how we work and it's never a reason to say no.</p>
+      <li>
+        <Card>
+          <p class="text-sm font-semibold text-[var(--color-raspberry)]">The honest version</p>
+          <p class="mt-3">Nervous around clippers? Hates the dryer? Bit someone once? Tell us. It changes how we work and it's never a reason to say no.</p>
+        </Card>
       </li>
     </ul>
   </Section>
@@ -86,7 +83,7 @@ const faqSchema = {
               <h3 class="font-display text-2xl group-hover:underline">{s.data.title}</h3>
               {s.data.priceFrom && <p class="whitespace-nowrap text-sm"><span class="text-black/60">from</span> <span class="font-medium">${s.data.priceFrom}</span></p>}
             </div>
-            {s.data.duration && <p class="mt-1 text-xs uppercase tracking-wider text-black/60">{s.data.duration}</p>}
+            {s.data.duration && <p class="mt-1 text-sm font-semibold text-black/60">{s.data.duration}</p>}
             <p class="mt-3 text-sm text-black/70">{s.data.summary}</p>
           </a>
         </li>
@@ -108,19 +105,7 @@ const faqSchema = {
   </Section>
 
   <Section eyebrow="Questions" title="Things new clients ask.">
-    <ul class="divide-y divide-black/10 rounded-3xl border border-black/10 bg-white">
-      {faq.map((f) => (
-        <li class="p-6">
-          <details class="group">
-            <summary class="flex cursor-pointer items-start justify-between gap-4 list-none">
-              <span class="font-display text-xl">{f.q}</span>
-              <span class="text-black/60 transition group-open:rotate-45">+</span>
-            </summary>
-            <p class="mt-3 text-[15px] leading-relaxed text-black/75">{f.a}</p>
-          </details>
-        </li>
-      ))}
-    </ul>
+    <Accordion items={faq} />
   </Section>
 
   <Section bg="ink">
@@ -130,8 +115,8 @@ const faqSchema = {
         <p class="mt-4 max-w-md text-current/75">Pick a drop-off time and fill in the short intake. {SITE.founder.short} will confirm.</p>
       </div>
       <div class="flex flex-wrap gap-3 md:justify-end">
-        <a href="/book/" class="rounded-full bg-[var(--color-cream)] px-5 py-3 text-sm text-[var(--color-ink)] hover:bg-white">Book online</a>
-        <a href={SITE.phoneHref} class="rounded-full border border-white/30 px-5 py-3 text-sm hover:border-white/70">Call {SITE.phone}</a>
+        <Button href="/book/" variant="inverse">Book online</Button>
+        <Button href={SITE.phoneHref} variant="inverse-outline">Call {SITE.phone}</Button>
       </div>
     </div>
   </Section>
