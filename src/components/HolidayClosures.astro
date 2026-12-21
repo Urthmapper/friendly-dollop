@@ -5,6 +5,7 @@
 // Past closures are dropped at build time; the inline script also hides
 // them in the browser, so nothing stale shows between deploys.
 import { upcomingClosures } from "@/consts";
+import Alert from "@/components/ui/Alert.astro";
 
 interface Props {
   variant?: "banner" | "list";
@@ -14,27 +15,30 @@ const closures = upcomingClosures();
 ---
 
 {closures.length > 0 && variant === "banner" && (
-  <div data-closures class="bg-[var(--color-butter)] px-6 py-2.5 text-center text-sm text-[var(--color-pacific)]" role="status">
-    <span class="font-medium">Holiday closures:</span>
-    {closures.map((c, i) => (
-      <span data-closure-end={c.end}>
-        {i > 0 && <span data-sep>, </span>}
-        closed {c.text}
-      </span>
-    ))}
+  <div data-closures>
+    <Alert tone="notice" class="rounded-none px-6 py-2.5 text-center">
+      <span class="font-medium">Holiday closures:</span>
+      {closures.map((c, i) => (
+        <span data-closure-end={c.end}>
+          {i > 0 && <span data-sep>, </span>}
+          closed {c.text}
+        </span>
+      ))}
+    </Alert>
   </div>
 )}
 
 {closures.length > 0 && variant === "list" && (
-  <div data-closures class="mt-4 rounded-xl border border-black/10 bg-[var(--color-butter)]/45 px-4 py-3 text-sm text-black/75">
-    <p class="font-medium text-black">Holiday closures</p>
-    <ul class="mt-1 space-y-0.5">
-      {closures.map((c) => (
-        <li data-closure-end={c.end} class="flex justify-between gap-4">
-          <span>{c.label}</span><span>Closed {c.text}</span>
-        </li>
-      ))}
-    </ul>
+  <div data-closures class="mt-4">
+    <Alert tone="notice" title="Holiday closures">
+      <ul class="mt-1 space-y-0.5">
+        {closures.map((c) => (
+          <li data-closure-end={c.end} class="flex justify-between gap-4">
+            <span>{c.label}</span><span>Closed {c.text}</span>
+          </li>
+        ))}
+      </ul>
+    </Alert>
   </div>
 )}
 

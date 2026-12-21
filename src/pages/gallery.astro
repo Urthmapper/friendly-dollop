@@ -2,6 +2,9 @@
 import { Picture } from "astro:assets";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Section from "@/components/Section.astro";
+import Carousel from "@/components/ui/Carousel.astro";
+import Empty from "@/components/ui/Empty.astro";
+import Button from "@/components/ui/Button.astro";
 import { galleryItems, type GalleryItem } from "@/data/gallery";
 
 const items: (GalleryItem & { feature?: boolean })[] = [
@@ -18,28 +21,53 @@ const items: (GalleryItem & { feature?: boolean })[] = [
 ---
 
 <BaseLayout title="Gallery" description="Recent grooms from The Pet Affaire studio in Santa Monica — cats, dogs, and the occasional very good face.">
-  <Section eyebrow="Gallery" title="Recent grooms.">
-    <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 auto-rows-[minmax(0,1fr)]">
-      {items.map((it, i) => (
-        <li class={`overflow-hidden rounded-2xl bg-[var(--color-tub)] ${it.feature ? "col-span-2 row-span-2" : ""}`}>
-          <figure class="group relative h-full">
-            <Picture
-              src={it.src}
-              formats={["avif", "webp"]}
-              alt={it.alt}
-              widths={it.feature ? [400, 600, 800, 1000] : [200, 300, 400, 500]}
-              sizes={it.feature ? "(max-width: 640px) 100vw, (max-width: 1024px) 66vw, 50vw" : "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"}
-              loading={i < 4 ? "eager" : "lazy"}
-              decoding="async"
-              class="block h-full w-full object-cover aspect-square transition duration-500 group-hover:scale-[1.02]"
-            />
-            <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-3 text-sm font-semibold text-white opacity-0 transition group-hover:opacity-100">
-              {it.caption}
-            </figcaption>
-          </figure>
-        </li>
-      ))}
-    </ul>
+  <Section eyebrow="Gallery" title="Recent grooms." heading="h1">
+    {items.length === 0 ? (
+      <Empty title="No photos yet." body="New grooms will show up here after the next studio day.">
+        <Button href="/book/">Book a drop-off</Button>
+      </Empty>
+    ) : (
+      <>
+        <Carousel label="Recent grooms">
+          {items.map((it) => (
+            <figure class="w-[min(18rem,80vw)] shrink-0 snap-start overflow-hidden rounded-2xl bg-[var(--color-tub)]">
+              <Picture
+                src={it.src}
+                formats={["avif", "webp"]}
+                alt={it.alt}
+                widths={[320, 480, 640]}
+                sizes="288px"
+                loading="lazy"
+                decoding="async"
+                class="aspect-square h-full w-full object-cover"
+              />
+            </figure>
+          ))}
+        </Carousel>
+
+        <ul class="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 auto-rows-[minmax(0,1fr)]">
+          {items.map((it, i) => (
+            <li class={`overflow-hidden rounded-2xl bg-[var(--color-tub)] ${it.feature ? "col-span-2 row-span-2" : ""}`}>
+              <figure class="group relative h-full">
+                <Picture
+                  src={it.src}
+                  formats={["avif", "webp"]}
+                  alt={it.alt}
+                  widths={it.feature ? [400, 600, 800, 1000] : [200, 300, 400, 500]}
+                  sizes={it.feature ? "(max-width: 640px) 100vw, (max-width: 1024px) 66vw, 50vw" : "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"}
+                  loading={i < 4 ? "eager" : "lazy"}
+                  decoding="async"
+                  class="block h-full w-full object-cover aspect-square transition duration-500 group-hover:scale-[1.02]"
+                />
+                <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-3 text-sm font-semibold text-white opacity-0 transition group-hover:opacity-100">
+                  {it.caption}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
     <p class="mt-10 text-sm text-black/60">
       Want to see your pet here? Tag us on Instagram <a href="https://instagram.com/thepetaffaire" class="underline">@thepetaffaire</a>.
     </p>

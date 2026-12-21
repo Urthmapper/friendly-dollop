@@ -1,0 +1,18 @@
+---
+interface Props {
+  href?: string;
+  class?: string;
+  as?: "div" | "article" | "li";
+}
+const { href, class: cls = "", as: Tag = "div" } = Astro.props;
+const classes = `block h-full rounded-2xl border border-black/10 bg-white p-6 ${href ? "group transition hover:-translate-y-0.5 hover:shadow-md" : ""} ${cls}`;
+---
+{href ? (
+  <a href={href} class={classes}>
+    <slot />
+  </a>
+) : (
+  <Tag class={classes}>
+    <slot />
+  </Tag>
+)}

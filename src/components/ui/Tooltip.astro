@@ -1,0 +1,16 @@
+---
+interface Props {
+  text: string;
+  class?: string;
+}
+const { text, class: cls = "" } = Astro.props;
+---
+<span class={`group relative inline-flex ${cls}`}>
+  <slot />
+  <span
+    role="tooltip"
+    class="pointer-events-none absolute bottom-[calc(100%+0.4rem)] left-1/2 z-20 hidden w-max max-w-56 -translate-x-1/2 rounded-lg bg-[var(--color-pacific)] px-2 py-1 text-xs text-[var(--color-suds)] group-hover:block group-focus-within:block"
+  >
+    {text}
+  </span>
+</span>

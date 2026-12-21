@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string;
+  body?: string;
+  class?: string;
+}
+const { title, body, class: cls = "" } = Astro.props;
+---
+<div class={`rounded-3xl border border-dashed border-black/15 bg-white px-6 py-12 text-center ${cls}`}>
+  <p class="font-display text-2xl">{title}</p>
+  {body && <p class="mx-auto mt-3 max-w-md text-sm text-black/70">{body}</p>}
+  <div class="mt-6 flex flex-wrap justify-center gap-3">
+    <slot />
+  </div>
+</div>

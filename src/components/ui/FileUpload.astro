@@ -1,0 +1,18 @@
+---
+interface Props {
+  name: string;
+  label: string;
+  hint?: string;
+  accept?: string;
+}
+const { name, label, hint = "JPG or PNG, up to 5 MB.", accept = "image/jpeg,image/png,image/webp" } = Astro.props;
+---
+<label class="ui-label" for={name}>
+  <span>{label}</span>
+  <span class="mt-2 flex min-h-28 cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-black/20 bg-white px-4 py-6 text-center hover:border-black/40">
+    <span class="text-sm">Drop a photo here, or choose a file</span>
+    <span class="ui-hint">{hint}</span>
+    <input id={name} name={name} type="file" accept={accept} class="sr-only" data-file-upload />
+    <span class="mt-2 text-sm font-medium" data-file-name></span>
+  </span>
+</label>

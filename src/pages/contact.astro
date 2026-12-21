@@ -4,6 +4,10 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import Section from "@/components/Section.astro";
 import Map from "@/components/Map.astro";
 import PhotoBand from "@/components/PhotoBand.astro";
+import Button from "@/components/ui/Button.astro";
+import Field from "@/components/ui/Field.astro";
+import Alert from "@/components/ui/Alert.astro";
+import Tooltip from "@/components/ui/Tooltip.astro";
 import { SITE } from "@/consts";
 import { galleryItems } from "@/data/gallery";
 
@@ -11,7 +15,7 @@ const band = [galleryItems.pupSweater, galleryItems.tabby, galleryItems.pomMix];
 ---
 
 <BaseLayout title="Contact" description="Reach The Pet Affaire by phone, email, or send a message — Santa Monica, California.">
-  <Section eyebrow="Contact" title="Say hello.">
+  <Section eyebrow="Contact" title="Say hello." heading="h1">
     <div class="grid gap-12 md:grid-cols-12">
       <div class="md:col-span-5 space-y-8">
         <div>
@@ -38,7 +42,11 @@ const band = [galleryItems.pupSweater, galleryItems.tabby, galleryItems.pomMix];
           <HolidayClosures />
         </div>
         <p class="text-sm text-black/60">
-          For appointments, please use <a class="underline" href="/book/">Book an appointment</a> — it's the fastest way to a confirmed time.
+          For appointments, please use
+          <Tooltip text="Opens the live drop-off calendar">
+            <a class="underline" href="/book/">Book an appointment</a>
+          </Tooltip>
+          — it's the fastest way to a confirmed time.
         </p>
       </div>
 
@@ -46,57 +54,49 @@ const band = [galleryItems.pupSweater, galleryItems.tabby, galleryItems.pomMix];
         <form
           name="contact"
           method="POST"
-          data-netlify="true"
-          data-netlify-recaptcha="true"
-          netlify-honeypot="bot-field"
-          action="/contact?sent=1"
+          action={`https://formsubmit.co/${SITE.email}`}
           class="space-y-4 rounded-3xl border border-black/10 bg-white p-6 md:p-8"
+          data-enhance
         >
-          <input type="hidden" name="form-name" value="contact" />
+          <input type="hidden" name="_subject" value="Pet Affaire contact form" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_next" value={`${SITE.url}/contact/?sent=1`} />
+          <input type="hidden" name="_captcha" value="false" />
           <p class="hidden">
-            <label>Don't fill this out: <input name="bot-field" /></label>
+            <label>Don't fill this out: <input name="_honey" /></label>
           </p>
 
           <div class="grid gap-4 md:grid-cols-2">
-            <label class="block">
-              <span class="text-sm">Your name</span>
-              <input required name="name" autocomplete="name" class="mt-1 w-full rounded-xl border border-black/15 bg-white px-3 py-2 focus:border-black/40 focus:outline-none" />
-            </label>
-            <label class="block">
-              <span class="text-sm">Email</span>
-              <input required type="email" name="email" autocomplete="email" class="mt-1 w-full rounded-xl border border-black/15 bg-white px-3 py-2 focus:border-black/40 focus:outline-none" />
-            </label>
+            <Field label="Your name" name="name" required>
+              <input id="name" required name="name" autocomplete="name" class="ui-input" />
+            </Field>
+            <Field label="Email" name="email" required>
+              <input id="email" required type="email" name="email" autocomplete="email" spellcheck="false" class="ui-input" />
+            </Field>
           </div>
 
           <div class="grid gap-4 md:grid-cols-2">
-            <label class="block">
-              <span class="text-sm">Phone (optional)</span>
-              <input type="tel" name="phone" autocomplete="tel" class="mt-1 w-full rounded-xl border border-black/15 bg-white px-3 py-2 focus:border-black/40 focus:outline-none" />
-            </label>
-            <label class="block">
-              <span class="text-sm">Pet & breed</span>
-              <input name="pet" placeholder="e.g. Maple, mini-doodle" class="mt-1 w-full rounded-xl border border-black/15 bg-white px-3 py-2 focus:border-black/40 focus:outline-none" />
-            </label>
+            <Field label="Phone (optional)" name="phone">
+              <input id="phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" data-phone class="ui-input" />
+            </Field>
+            <Field label="Pet & breed" name="pet" hint="Example: Maple, mini-doodle">
+              <input id="pet" name="pet" placeholder="Maple, mini-doodle…" class="ui-input" />
+            </Field>
           </div>
 
-          <label class="block">
-            <span class="text-sm">How can we help?</span>
-            <textarea required name="message" rows="5" class="mt-1 w-full rounded-xl border border-black/15 bg-white px-3 py-2 focus:border-black/40 focus:outline-none"></textarea>
-          </label>
-
-          <div data-netlify-recaptcha="true"></div>
+          <Field label="How can we help?" name="message" required>
+            <textarea id="message" required name="message" rows="5" class="ui-textarea"></textarea>
+          </Field>
 
           <div class="flex items-center justify-between gap-4">
             <p class="text-xs text-black/60">We reply within one business day.</p>
-            <button type="submit" class="rounded-full bg-[var(--color-pacific)] px-5 py-3 text-sm text-[var(--color-suds)] hover:bg-black">
-              Send message
-            </button>
+            <Button type="submit">Send message</Button>
           </div>
         </form>
 
-        <p id="thanks" class="mt-4 hidden rounded-2xl bg-[var(--color-tub)]/30 p-4 text-sm" data-thanks>
-          Thanks — your message is in. We'll be in touch within one business day.
-        </p>
+        <div id="thanks" class="mt-4 hidden" data-thanks>
+          <Alert tone="success">Thanks — your message is in. We'll be in touch within one business day.</Alert>
+        </div>
       </div>
     </div>
   </Section>

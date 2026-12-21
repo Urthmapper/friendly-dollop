@@ -9,6 +9,11 @@ import ReviewsSchema from "@/components/ReviewsSchema.astro";
 import Map from "@/components/Map.astro";
 import HeroMedia from "@/components/HeroMedia.astro";
 import PhotoBand from "@/components/PhotoBand.astro";
+import Button from "@/components/ui/Button.astro";
+import Badge from "@/components/ui/Badge.astro";
+import Card from "@/components/ui/Card.astro";
+import Timeline from "@/components/ui/Timeline.astro";
+import Rating from "@/components/ui/Rating.astro";
 import { getCollection } from "astro:content";
 import { SITE } from "@/consts";
 import { galleryItems } from "@/data/gallery";
@@ -54,7 +59,7 @@ const updates = [
 ---
 
 <BaseLayout>
-  <section class="overflow-x-clip">
+  <section class="overflow-x-clip bg-[var(--color-blush)]">
     <div class="mx-auto grid max-w-7xl items-start gap-x-12 gap-y-10 px-6 pb-36 pt-12 md:grid-cols-12 md:px-10 md:pb-32 md:pt-16">
       <h1 class="font-display text-[clamp(2.75rem,7.4vw,6.25rem)] leading-[1.02] md:col-span-12">
         Gentle grooming.<br class="hidden md:block" />
@@ -65,9 +70,7 @@ const updates = [
           Cat and dog grooming on Lincoln Boulevard since {SITE.founded}. Scissor-finished by hand, at honest prices.
         </p>
         <div class="mt-8 flex flex-wrap items-center gap-3">
-          <a href="/book/" class="inline-flex min-h-12 items-center rounded-full bg-[var(--color-pacific)] px-6 text-[15px] font-medium text-[var(--color-suds)] hover:bg-[var(--color-raspberry)]">
-            Book a drop-off
-          </a>
+          <Button href="/book/" class="min-h-12 px-6 text-[15px]">Book a drop-off</Button>
           <a href={SITE.phoneHref} class="inline-flex min-h-12 items-center gap-2 rounded-full border border-black/25 px-5 text-[15px] hover:border-black hover:bg-white">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
@@ -77,7 +80,7 @@ const updates = [
         </div>
         <p class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-black/70">
           <a href="/reviews/" class="inline-flex items-center gap-2 hover:text-black">
-            <span class="tracking-widest text-[var(--color-poodle)]" aria-hidden="true">★★★★★</span>
+            <Rating value={Number(avgRating)} />
             <span>{avgRating} on Google, {reviewCount} reviews</span>
           </a>
           <a href="/first-visit/" class="underline underline-offset-4 hover:text-black">First visit? Start here</a>
@@ -89,7 +92,7 @@ const updates = [
 
         <!-- The card every salon hands you on the way out, with the facts a new client needs. -->
         <div class="appointment-card absolute -bottom-24 left-4 w-[17rem] -rotate-3 rounded-md bg-[var(--color-butter)] px-6 pb-5 pt-9 text-[var(--color-pacific)] md:-bottom-16 md:-left-20 md:w-[19rem]">
-          <span aria-hidden="true" class="absolute left-1/2 top-3 h-3 w-3 -translate-x-1/2 rounded-full bg-[var(--color-suds)]"></span>
+          <span aria-hidden="true" class="absolute left-1/2 top-3 h-3 w-3 -translate-x-1/2 rounded-full bg-[var(--color-poodle)]"></span>
           <p class="font-display text-2xl leading-none">{SITE.name}</p>
           <p class="mt-1.5 text-sm">{SITE.address.street.replace("Boulevard", "Blvd")}, {SITE.address.city}</p>
           <dl class="mt-4 space-y-1.5 border-t border-dashed border-black/40 pt-4 text-[15px]">
@@ -146,19 +149,17 @@ const updates = [
     <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {services.map((s) => (
         <li>
-          <a href={`/services/${s.id}/`} class="group flex h-full flex-col rounded-2xl border border-black/10 bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-md">
+          <Card href={`/services/${s.id}/`} class="flex h-full flex-col">
             <div class="flex items-start justify-between gap-4">
               <h3 class="font-display text-2xl group-hover:underline">{s.data.title}</h3>
-              <span class="rounded-full border border-black/10 px-2 py-0.5 text-sm font-semibold text-black/60">
-                {s.data.species === "both" ? "all" : s.data.species}
-              </span>
+              <Badge>{s.data.species === "both" ? "all" : s.data.species}</Badge>
             </div>
             <p class="mt-3 flex-1 text-sm text-black/70">{s.data.summary}</p>
             <p class="mt-5 flex items-baseline justify-between text-sm">
               {s.data.duration && <span class="text-black/60">{s.data.duration}</span>}
               {s.data.priceFrom && <span><span class="text-black/60">from</span> <span class="font-medium">${s.data.priceFrom}</span></span>}
             </p>
-          </a>
+          </Card>
         </li>
       ))}
     </ul>
@@ -182,16 +183,7 @@ const updates = [
         </ul>
       </div>
       <div class="md:col-span-7 md:pl-6">
-        <ol class="space-y-4">
-          {updates.map((u) => (
-            <li class="flex flex-col gap-1 sm:max-w-lg">
-              <span class="text-sm font-semibold text-black/60">{u.when}</span>
-              <p class="rounded-2xl rounded-tl-sm bg-white px-5 py-4 text-[15px] leading-relaxed text-black/85 shadow-[0_1px_0_rgba(0,0,0,0.05)]">
-                {u.text}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <Timeline items={updates.map((u) => ({ title: u.when, body: u.text }))} />
         <p class="mt-4 text-xs text-black/60">Example messages.</p>
       </div>
     </div>
@@ -206,8 +198,8 @@ const updates = [
           cuts, mat removal, a bath, nails, and ears.
         </p>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a href="/services/cat-groom/" class="rounded-full bg-[var(--color-pacific)] px-5 py-3 text-sm text-[var(--color-suds)] hover:bg-black">Cat grooming, from $80</a>
-          <a href="/journal/cat-grooming-myths/" class="rounded-full border border-black/15 px-5 py-3 text-sm hover:border-black/40">Three myths about cat grooming</a>
+          <Button href="/services/cat-groom/">See cat grooming</Button>
+          <Button href="/journal/cat-grooming-myths/" variant="secondary">Read the cat myths</Button>
         </div>
       </div>
       <div class="md:col-span-5">
@@ -269,13 +261,13 @@ const updates = [
     <ul class="grid gap-8 md:grid-cols-2">
       {journal.map((p) => (
         <li>
-          <a href={`/journal/${p.id}/`} class="group block rounded-2xl border border-black/10 bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-md">
+          <Card href={`/journal/${p.id}/`}>
             <p class="text-sm font-semibold text-black/60">
               {p.data.pubDate.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}
             </p>
             <h3 class="mt-3 font-display text-2xl group-hover:underline">{p.data.title}</h3>
             <p class="mt-3 text-sm text-black/70">{p.data.description}</p>
-          </a>
+          </Card>
         </li>
       ))}
     </ul>
@@ -328,12 +320,8 @@ const updates = [
         </p>
       </div>
       <div class="flex flex-wrap gap-3 md:justify-end">
-        <a href="/book/" class="rounded-full bg-[var(--color-suds)] px-5 py-3 text-sm text-[var(--color-pacific)] hover:bg-white">
-          Book online
-        </a>
-        <a href={SITE.phoneHref} class="rounded-full border border-white/30 px-5 py-3 text-sm hover:border-white/70">
-          Call {SITE.phone}
-        </a>
+        <Button href="/book/" variant="inverse">Book online</Button>
+        <Button href={SITE.phoneHref} variant="inverse-outline">Call {SITE.phone}</Button>
       </div>
     </div>
   </Section>

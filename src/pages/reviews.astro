@@ -3,26 +3,24 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import Section from "@/components/Section.astro";
 import Reviews from "@/components/Reviews.astro";
 import ReviewsSchema from "@/components/ReviewsSchema.astro";
+import Button from "@/components/ui/Button.astro";
+import Card from "@/components/ui/Card.astro";
 import { SITE } from "@/consts";
 ---
 
 <BaseLayout title="Reviews" description="Kind words from the humans (and pets) we work with.">
-  <Section eyebrow="Reviews" title="What clients say." bg="rose" accent="rose">
+  <Section eyebrow="Reviews" title="What clients say." heading="h1" bg="rose" accent="rose">
     <Reviews />
     <ReviewsSchema includeReviews />
-    <div class="mt-12 rounded-3xl border border-black/10 bg-white p-8 md:p-10">
+    <Card class="mt-12 p-8 md:p-10">
       <h2 class="font-display text-2xl">Loved your visit?</h2>
       <p class="mt-2 max-w-xl text-black/70">
         A short review on Google or Yelp helps a small studio more than you might think.
       </p>
       <div class="mt-5 flex flex-wrap gap-3">
-        <a class="rounded-full bg-[var(--color-pacific)] px-4 py-2 text-sm text-[var(--color-suds)]" href={SITE.social.google}>
-          Leave a Google review
-        </a>
-        <a class="rounded-full border border-black/15 px-4 py-2 text-sm" href="/contact/">
-          Tell us directly
-        </a>
+        <Button href={SITE.social.google}>Leave a Google review</Button>
+        <Button href="/contact/" variant="secondary">Tell us directly</Button>
       </div>
-    </div>
+    </Card>
   </Section>
 </BaseLayout>

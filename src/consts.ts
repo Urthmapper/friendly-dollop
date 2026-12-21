@@ -83,14 +83,14 @@ export const SITE = {
 //   Nunito:            family: "Nunito",        googleSpec: "Nunito:wght@400;500;600;700"
 export const FONTS = {
   body: {
-    family: "Figtree",
-    googleSpec: "Figtree:wght@400;500;600;700",
-    fallback: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+    family: "Nunito",
+    googleSpec: "Nunito:wght@400;500;600;700",
+    fallback: 'ui-rounded, "Nunito", ui-sans-serif, system-ui, sans-serif',
   },
   display: {
-    family: "Young Serif",
-    googleSpec: "Young+Serif",
-    fallback: 'ui-serif, Georgia, "Times New Roman", serif',
+    family: "Caprasimo",
+    googleSpec: "Caprasimo",
+    fallback: '"Arial Rounded MT Bold", ui-rounded, Georgia, serif',
   },
 } as const;
 

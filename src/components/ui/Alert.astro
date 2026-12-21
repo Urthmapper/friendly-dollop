@@ -1,0 +1,20 @@
+---
+interface Props {
+  tone?: "notice" | "success" | "info";
+  title?: string;
+  class?: string;
+  role?: "status" | "alert";
+}
+const { tone = "info", title, class: cls = "", role = "status" } = Astro.props;
+const tones = {
+  notice: "border-transparent bg-[var(--color-butter)] text-[var(--color-pacific)]",
+  success: "border-black/10 bg-[var(--color-tub)] text-[var(--color-pacific)]",
+  info: "border-black/10 bg-white text-[var(--color-pacific)]",
+};
+---
+<div class={`rounded-2xl border px-4 py-3 text-sm ${tones[tone]} ${cls}`} role={role}>
+  {title && <p class="font-medium">{title}</p>}
+  <div class={title ? "mt-1" : ""}>
+    <slot />
+  </div>
+</div>

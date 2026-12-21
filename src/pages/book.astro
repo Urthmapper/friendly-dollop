@@ -16,7 +16,7 @@ const services = (await getCollection("services"))
 ---
 
 <BaseLayout title="Book an appointment" description="Pick a drop-off time at The Pet Affaire in Santa Monica. New clients fill in a short intake; returning clients book in a minute.">
-  <Section eyebrow="Book" title="Pick a drop-off time.">
+  <Section eyebrow="Book" title="Pick a drop-off time." heading="h1">
     <div class="-mt-6 mb-10 grid gap-3 sm:max-w-xl sm:grid-cols-2" role="group" aria-label="Are you a new or returning client?">
       <a
         href="/intake/"
@@ -28,11 +28,11 @@ const services = (await getCollection("services"))
       </a>
       <a
         href="#scheduler"
-        class="flex flex-col rounded-2xl border border-black bg-[var(--color-pacific)] p-5 text-[var(--color-suds)] transition hover:bg-black"
+        class="flex flex-col rounded-2xl border border-black bg-[var(--color-raspberry)] p-5 text-white transition hover:bg-[var(--color-teal)]"
       >
-        <span class="text-sm font-semibold text-[var(--color-suds)]/70">I've been before</span>
+        <span class="text-sm font-semibold text-white/75">I've been before</span>
         <span class="mt-2 font-display text-xl">Pick a time below</span>
-        <span class="mt-2 text-sm text-[var(--color-suds)]/75">Choose the service and a morning slot. Confirmation and reminders by email and text.</span>
+        <span class="mt-2 text-sm text-white/80">Choose the service and a morning slot. Confirmation and reminders by email and text.</span>
       </a>
     </div>
 

@@ -65,7 +65,7 @@ The site embeds Cal.com on `/book`. The embed is only as good as the event-type 
 6. **Connect your calendar** (Google / Apple) so Cal never double-books.
 7. **Brand it**: Settings › Appearance › brand color `#1c1a17`, hide Cal branding if your plan allows.
 
-The `/intake` page is the new-client path. It emails you via Netlify Forms; turn on **Forms** in the Netlify dashboard (Site › Forms) or those submissions go nowhere.
+The `/intake` page is the new-client path. Contact, intake, and newsletter submissions email `SITE.email` through FormSubmit. The first submission sends a confirmation message to that inbox; open it once so later messages are delivered.
 
 ## Booking — replace Tally with a real scheduler
 
@@ -144,9 +144,9 @@ If you'd rather collect intake at booking time inside Cal.com instead of `/intak
 
 ## Deployment
 
-- **Netlify** (recommended): connect this repo → it picks up `netlify.toml`. Done.
-- **Vercel**: works out of the box; `npm run build`, output dir `dist/`.
-- **Custom domain**: when ready, point `www.thepetaffaire.com` DNS at the new host and sunset the Cargo subscription.
+- **Vercel** (current host): project `thepetaffaire`. `npm run build`, output dir `dist/`.
+- **Custom domain**: `thepetaffaire.com` and `www.thepetaffaire.com` are attached to the Vercel project. Keep IONOS MX records when changing nameservers so mail stays on IONOS.
+- **Netlify**: previous host. Forms no longer use Netlify Forms.
 
 ## SEO
 

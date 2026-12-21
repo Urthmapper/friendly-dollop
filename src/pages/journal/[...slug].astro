@@ -1,6 +1,9 @@
 ---
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumb from "@/components/ui/Breadcrumb.astro";
+import Badge from "@/components/ui/Badge.astro";
+import Separator from "@/components/ui/Separator.astro";
 
 export async function getStaticPaths() {
   const posts = await getCollection("journal");
@@ -35,9 +38,17 @@ const articleSchema = {
   image={post.data.cover}
 >
   <article class="mx-auto max-w-2xl px-6 py-20 md:py-28">
-    <p class="text-sm font-semibold text-black/60">{date}</p>
+    <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Journal", href: "/journal/" }, { label: post.data.title }]} />
+    <p class="mt-6 text-sm font-semibold text-black/60">{date}</p>
     <h1 class="mt-4 font-display text-4xl md:text-5xl leading-[1.05]">{post.data.title}</h1>
     <p class="mt-4 text-lg text-black/70">{post.data.description}</p>
+    {post.data.tags.length > 0 && (
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {post.data.tags.map((t) => (
+          <li><Badge>{t}</Badge></li>
+        ))}
+      </ul>
+    )}
 
     {post.data.cover && (
       <img src={post.data.cover} alt="" class="mt-10 w-full rounded-2xl" loading="eager" />
@@ -47,7 +58,7 @@ const articleSchema = {
       <Content />
     </div>
 
-    <hr class="my-12 border-black/10" />
+    <Separator class="my-12" />
     <p class="text-sm">
       <a class="underline" href="/journal/">← All posts</a>
     </p>

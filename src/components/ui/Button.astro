@@ -1,0 +1,47 @@
+---
+interface Props {
+  href?: string;
+  type?: "button" | "submit";
+  variant?: "primary" | "secondary" | "ghost" | "inverse" | "inverse-outline";
+  class?: string;
+  disabled?: boolean;
+  name?: string;
+  value?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  href,
+  type = "button",
+  variant = "primary",
+  class: cls = "",
+  disabled = false,
+  name,
+  value,
+  id,
+  ...rest
+} = Astro.props;
+
+const variants = {
+  primary:
+    "bg-[var(--color-raspberry)] text-white hover:bg-[var(--color-teal)]",
+  secondary:
+    "border border-black/20 bg-white text-[var(--color-pacific)] hover:border-[var(--color-raspberry)] hover:bg-[var(--color-blush)]",
+  ghost: "text-[var(--color-pacific)] underline-offset-4 hover:underline",
+  inverse: "bg-[var(--color-butter)] text-[var(--color-pacific)] hover:bg-white",
+  "inverse-outline": "border border-white/30 text-[var(--color-suds)] hover:border-white/70",
+};
+
+const classes = `inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-60 ${variants[variant]} ${cls}`;
+---
+
+{href ? (
+  <a href={href} class={classes} id={id} {...rest}>
+    <slot />
+  </a>
+) : (
+  <button type={type} class={classes} disabled={disabled} name={name} value={value} id={id} {...rest}>
+    <slot />
+  </button>
+)}

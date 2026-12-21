@@ -4,6 +4,7 @@ interface Props {
   eyebrow?: string;
   title?: string;
   intro?: string;
+  heading?: "h1" | "h2";
   bg?: "cream" | "bone" | "ink" | "rose" | "sage";
   accent?: "clay" | "sage" | "rose" | "muted";
   class?: string;
@@ -13,10 +14,12 @@ const {
   eyebrow,
   title,
   intro,
+  heading = "h2",
   bg = "cream",
   accent = "muted",
   class: cls = "",
 } = Astro.props;
+const Heading = heading;
 
 const bgClass =
   bg === "ink"
@@ -26,7 +29,7 @@ const bgClass =
     : bg === "rose"
     ? "bg-[var(--color-blush)]"
     : bg === "sage"
-    ? "bg-[var(--color-tub)]"
+    ? "bg-[var(--color-lemon)]"
     : "";
 
 const accentClass =
@@ -46,7 +49,7 @@ const accentClass =
           <p class={`text-sm font-semibold ${accentClass}`}>{eyebrow}</p>
         )}
         {title && (
-          <h2 class="mt-4 font-display text-3xl md:text-5xl leading-[1.05]">{title}</h2>
+          <Heading class="mt-4 font-display text-3xl md:text-5xl leading-[1.05]">{title}</Heading>
         )}
         {intro && <p class="mt-5 text-base md:text-lg text-current/75">{intro}</p>}
       </header>

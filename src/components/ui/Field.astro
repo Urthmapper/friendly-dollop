@@ -1,0 +1,16 @@
+---
+interface Props {
+  label: string;
+  name: string;
+  hint?: string;
+  required?: boolean;
+  class?: string;
+}
+const { label, name, hint, required = false, class: cls = "" } = Astro.props;
+const hintId = hint ? `${name}-hint` : undefined;
+---
+<label class={`ui-label ${cls}`} for={name}>
+  <span>{label}{required ? " *" : ""}</span>
+  <slot />
+  {hint && <span class="ui-hint" id={hintId}>{hint}</span>}
+</label>

@@ -1,0 +1,15 @@
+---
+interface Props {
+  tone?: "neutral" | "accent" | "notice";
+  class?: string;
+}
+const { tone = "neutral", class: cls = "" } = Astro.props;
+const tones = {
+  neutral: "border-black/10 text-black/60",
+  accent: "border-[var(--color-raspberry)]/25 bg-[var(--color-blush)] text-[var(--color-raspberry)]",
+  notice: "border-transparent bg-[var(--color-butter)] text-[var(--color-pacific)]",
+};
+---
+<span class={`inline-flex items-center rounded-full border px-2 py-0.5 text-sm font-semibold ${tones[tone]} ${cls}`}>
+  <slot />
+</span>

@@ -6,19 +6,20 @@
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: ui-serif, Georgia, "Times New Roman", serif;
 
-  /* Palette taken from the grooming room and the studio photos:
-     towel white, tub-tile aqua, deep Pacific blue, poodle pink, butter. */
-  --color-suds: #f2f6f5;      /* page */
-  --color-tub: #d9ebe8;       /* alternate sections */
-  --color-pacific: #14344b;   /* text and dark surfaces */
-  --color-poodle: #e88ba6;    /* decoration only: stars, dots */
-  --color-raspberry: #a3264f; /* accent text, 4.5:1+ on every background */
-  --color-teal: #1d5c58;      /* second accent text */
-  --color-butter: #f6d665;    /* notices and the appointment card */
-  --color-blush: #f9e6ec;     /* pink section tint */
+  /* Bright grooming-room color: sky paper, pool aqua, lemon, poodle pink.
+     Text stays Pacific or Raspberry so it still clears the light grounds. */
+  --color-suds: #f4fbff;      /* page */
+  --color-tub: #9eefe4;       /* aqua sections */
+  --color-pacific: #17324a;   /* text and dark surfaces */
+  --color-poodle: #ff3d84;    /* stars, dots, the appointment-card tack */
+  --color-raspberry: #9d174d; /* buttons and accent text */
+  --color-teal: #0c6a64;      /* second accent text */
+  --color-butter: #ffd23f;    /* notices and the appointment card */
+  --color-blush: #ffc4dc;     /* pink sections and the home hero */
+  --color-lemon: #ffe56a;     /* sage sections */
 
   /* Every text-black / border-black utility resolves to Pacific, not pure black. */
-  --color-black: #14344b;
+  --color-black: #17324a;
 }
 
 html {
@@ -38,14 +39,15 @@ body {
 }
 
 ::selection {
-  background: var(--color-pacific);
-  color: var(--color-suds);
+  background: var(--color-butter);
+  color: var(--color-pacific);
 }
 
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.01em;
-  font-weight: 400; /* Young Serif has one weight; never fake a bold */
+  letter-spacing: -0.02em;
+  font-weight: 400; /* Caprasimo has one weight; never fake a bold */
+  line-height: 1.15;
 }
 
 .hairline {
@@ -58,7 +60,7 @@ a {
 
 /* One clear keyboard focus ring everywhere, including form fields. */
 :focus-visible {
-  outline: 2px solid var(--color-pacific);
+  outline: 2px solid var(--color-raspberry);
   outline-offset: 2px;
   /* Light halo so the ring also shows on dark backgrounds. */
   box-shadow: 0 0 0 5px var(--color-suds);
@@ -66,7 +68,64 @@ a {
 
 a,
 button {
-  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.ui-input,
+.ui-select,
+.ui-textarea {
+  margin-top: 0.25rem;
+  width: 100%;
+  min-height: 2.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--color-pacific) 15%, transparent);
+  background: white;
+  padding: 0.5rem 0.75rem;
+  color: var(--color-pacific);
+}
+
+.ui-textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.ui-input::placeholder,
+.ui-textarea::placeholder {
+  color: color-mix(in oklab, var(--color-pacific) 40%, transparent);
+}
+
+.ui-label {
+  display: block;
+  font-size: 0.875rem;
+}
+
+.ui-hint {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: color-mix(in oklab, var(--color-pacific) 60%, transparent);
+}
+
+.ui-error {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--color-raspberry);
+}
+
+[data-stepper] [data-step][hidden] {
+  display: none;
+}
+
+html:not(.js) [data-stepper-nav],
+html:not(.js) [data-progress-wrap],
+html:not(.js) [data-step-back],
+html:not(.js) [data-step-next] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-carousel-track {
+    scroll-behavior: auto;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -82,5 +141,5 @@ button {
 
 /* Hero appointment card: a hard, printed-card shadow rather than a soft grey blur. */
 .appointment-card {
-  box-shadow: 5px 6px 0 color-mix(in oklab, var(--color-pacific) 18%, transparent);
+  box-shadow: 6px 7px 0 var(--color-poodle);
 }
